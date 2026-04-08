@@ -5,6 +5,7 @@ tags:
   - Slot
   - 组件
 aliases:
+  - Slot插槽与高级组件模式
   - Vue 插槽
   - Slot
   - 作用域插槽

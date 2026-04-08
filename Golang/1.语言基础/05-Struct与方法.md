@@ -7,6 +7,7 @@ tags:
   - 组合
   - 接口
 aliases:
+  - Struct与方法
   - Go Struct
   - Go 方法
   - Go 组合模式

@@ -6,6 +6,7 @@ tags:
   - GMP
   - 调度器
 aliases:
+  - Goroutine调度模型
   - Go Goroutine
   - GMP 模型
   - Go 调度器

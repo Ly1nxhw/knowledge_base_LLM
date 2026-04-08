@@ -5,6 +5,7 @@ tags:
   - Tailwind
   - CSS框架
 aliases:
+  - TailwindCSS快速入门
   - Tailwind CSS
   - Tailwind 基础
 phase: 0
@@ -16,8 +17,8 @@ phase: 0
 
 > [!info] 🔗 关联知识
 > - 基础概念映射 → [[02-CSS盒模型与Flex网格布局]]
-> - 响应式配置 → [[01-Vite原理与构建优化|PostCSS 处理]]
-> - 组件封装 → [[02-虚拟DOM与Diff算法|Vue3 搭配封装]]
+> - 响应式配置 → [[../3.Vue3核心/01-Vite原理与构建优化|Vite构建优化]]
+> - 组件封装 → [[../3.Vue3核心/02-虚拟DOM与Diff算法|Vue3组件]]
 
 ---
 

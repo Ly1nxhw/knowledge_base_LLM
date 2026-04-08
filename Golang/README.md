@@ -3,6 +3,7 @@ tags:
   - golang
   - MOC
   - 学习路线
+  - index
 aliases:
   - Go 学习路线图
   - Golang 导航

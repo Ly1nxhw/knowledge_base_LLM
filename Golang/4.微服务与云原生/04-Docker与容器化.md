@@ -6,6 +6,7 @@ tags:
   - 容器化
   - Dockerfile
 aliases:
+  - Docker与容器化
   - Go Docker
   - Docker 容器化
   - Dockerfile

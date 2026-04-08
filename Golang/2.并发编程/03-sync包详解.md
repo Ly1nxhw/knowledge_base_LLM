@@ -7,6 +7,7 @@ tags:
   - atomic
   - 原子操作
 aliases:
+  - sync包详解
   - Go sync
   - Go Mutex
   - Go WaitGroup

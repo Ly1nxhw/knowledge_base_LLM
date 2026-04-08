@@ -6,6 +6,7 @@ tags:
   - CompositionAPI
   - setup
 aliases:
+  - 组件化思想与组合式API
   - 组合式API
   - Composition API
   - Vue 组件

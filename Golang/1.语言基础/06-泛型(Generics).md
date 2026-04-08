@@ -5,6 +5,7 @@ tags:
   - 泛型
   - Generics
 aliases:
+  - 泛型
   - Go 泛型
   - Go Generics
   - 类型参数

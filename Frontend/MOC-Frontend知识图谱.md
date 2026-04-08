@@ -3,6 +3,7 @@ tags:
   - Frontend
   - MOC
   - 知识图谱
+  - index
 aliases:
   - 前端知识图谱
   - Frontend MOC
@@ -37,6 +38,7 @@ Web 底座              JS 原理 + TS          Vue 3 体系           AI 工程
 | [[03-TailwindCSS快速入门]] | Utility-first、响应式前缀、暗色模式 |
 | [[04-JS基础语法与异步请求]] | let/const、箭头函数、DOM 操作、Fetch |
 | [[05-JS核心语法补全]] | 数组方法、解构、展开、模块系统、this |
+| [[06-浏览器渲染原理]] | 渲染流水线、关键渲染路径、性能优化 |
 
 ## Phase 1：JavaScript 进阶 + TypeScript
 
@@ -52,10 +54,12 @@ Web 底座              JS 原理 + TS          Vue 3 体系           AI 工程
 | 笔记 | 核心概念 |
 |------|---------|
 | [[01-响应式原理(Proxy)]] | Proxy 代理、依赖收集、派发更新 |
-| [[02-组件化思想与组合式API]] | Setup、ref/reactive、生命周期钩子 |
-| [[03-组件通信与Pinia状态管理]] | Props/Emit、Provide/Inject、Pinia |
-| [[04-Vue-Router路由体系]] | 动态路由、导航守卫、路由懒加载 |
-| [[05-Slot插槽与高级组件模式]] | 默认/具名/作用域插槽、组件 v-model |
+| [[02-虚拟DOM与Diff算法]] | VNode 结构、Diff 策略、性能优化 |
+| [[03-组件化思想与组合式API]] | Setup、ref/reactive、生命周期钩子 |
+| [[04-组件通信与Pinia状态管理]] | Props/Emit、Provide/Inject、Pinia |
+| [[05-Vue-Router路由体系]] | 动态路由、导航守卫、路由懒加载 |
+| [[06-Slot插槽与高级组件模式]] | 默认/具名/作用域插槽、组件 v-model |
+| [[07-性能优化实战]] | 懒加载、代码分割、Tree Shaking |
 
 ## Phase 3：工程化与 AI 前端
 
@@ -74,7 +78,7 @@ JS 基础语法 → 闭包/原型链 → TypeScript → Vue 组合式 API
 ```
 ### 2. 渲染链路线
 ```
-HTML DOM 树 → CSS 盒模型/布局 → 虚拟 DOM → Diff 算法 → 性能优化
+HTML DOM 树 → CSS 盒模型/布局 → [[06-浏览器渲染原理|浏览器渲染]] → 虚拟 DOM → [[3.Vue3核心/02-虚拟DOM与Diff算法|Diff算法]] → [[3.Vue3核心/07-性能优化实战|性能优化]]
 ```
 ### 3. 状态管理线
 ```

@@ -6,6 +6,7 @@ tags:
   - Props
   - 状态管理
 aliases:
+  - 组件通信与Pinia状态管理
   - 组件通信
   - Pinia
   - Props Emit

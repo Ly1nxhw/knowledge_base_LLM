@@ -1,3 +1,31 @@
 {
-  "promptDelete": false
+  "promptDelete": false,
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "",
+  "attachmentFolderPath": "assets",
+  "pdfExportSettings": {
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "userIgnoreFilters": [
+    "**/node_modules/**",
+    "**/projects/**/*.go",
+    "**/projects/**/*.js",
+    "**/projects/**/*.ts",
+    "**/projects/**/*.vue",
+    "**/projects/**/*.html",
+    "**/projects/**/*.css",
+    "**/projects/**/package*.json",
+    "**/projects/**/dist/**",
+    "**/.git/**",
+    "**/CHANGELOG*",
+    "**/HISTORY*",
+    "**/LICENSE*",
+    "**/*.config.js",
+    "**/*.config.ts",
+    "**/*.lock"
+  ]
 }

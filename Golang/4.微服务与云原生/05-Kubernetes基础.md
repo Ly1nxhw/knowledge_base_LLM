@@ -6,6 +6,7 @@ tags:
   - K8s
   - 云原生
 aliases:
+  - Kubernetes基础
   - Go K8s
   - Kubernetes
   - K8s 部署

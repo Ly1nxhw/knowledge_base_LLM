@@ -3,6 +3,7 @@ tags:
   - Frontend
   - MOC
   - 学习路线
+  - index
 aliases:
   - 前端学习路线图
   - Frontend 导航

@@ -6,6 +6,7 @@ tags:
   - 序列化
   - encoding
 aliases:
+  - JSON与序列化
   - Go JSON
   - Go 序列化
   - struct tag

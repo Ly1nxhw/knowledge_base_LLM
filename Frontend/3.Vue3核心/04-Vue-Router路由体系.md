@@ -6,6 +6,7 @@ tags:
   - SPA
   - 路由
 aliases:
+  - Vue-Router路由体系
   - Vue Router
   - 前端路由
   - 导航守卫

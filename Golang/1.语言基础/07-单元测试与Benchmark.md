@@ -6,6 +6,7 @@ tags:
   - benchmark
   - 测试
 aliases:
+  - 单元测试与Benchmark
   - Go 测试
   - Go Testing
   - Go Benchmark

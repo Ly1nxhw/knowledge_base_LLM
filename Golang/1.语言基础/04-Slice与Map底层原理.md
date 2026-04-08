@@ -6,6 +6,7 @@ tags:
   - map
   - 底层原理
 aliases:
+  - Slice与Map底层原理
   - Go Slice
   - Go Map
   - Go 切片

@@ -5,6 +5,7 @@ tags:
   - HTML
   - DOM
 aliases:
+  - HTML语义化与DOM树
   - HTML 语义化
   - DOM 树
 phase: 0
@@ -17,7 +18,7 @@ phase: 0
 > [!info] 🔗 关联知识
 > - CSS 样式作用目标 → [[02-CSS盒模型与Flex网格布局|CSS选择器]]
 > - JS 操作页面基础 → [[04-JS基础语法与异步请求|DOM操作]]
-> - Vue 虚拟节点基础 → [[02-虚拟DOM与Diff算法|虚拟DOM]]
+> - Vue 虚拟节点基础 → [[../3.Vue3核心/02-虚拟DOM与Diff算法|虚拟DOM]]
 
 ---
 

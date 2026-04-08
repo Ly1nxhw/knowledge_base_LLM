@@ -1,0 +1,21 @@
+{
+  "note": "在 Obsidian 图谱视图中过滤 index 文件的说明",
+  "filter_syntax": {
+    "hide_index_nodes": "-tag:index",
+    "hide_moc_nodes": "-tag:MOC",
+    "hide_both": "-tag:index -tag:MOC",
+    "show_only_frontend": "tag:Frontend -tag:index",
+    "show_only_golang": "tag:golang -tag:index",
+    "show_only_llm": "tag:LLM -tag:index"
+  },
+  "how_to_use": [
+    "1. 打开图谱视图 (Ctrl/Cmd + G)",
+    "2. 点击右上角的「过滤器」图标",
+    "3. 在搜索框输入: -tag:index",
+    "4. 所有 README 和 MOC 文件将从图谱中隐藏"
+  ],
+  "alternative_css": {
+    "note": "也可以通过 CSS 片段淡化 index 节点",
+    "css_file": "graph-index-nodes.css"
+  }
+}

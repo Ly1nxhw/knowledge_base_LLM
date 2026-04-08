@@ -6,6 +6,7 @@ tags:
   - Promise
   - 异步
 aliases:
+  - 事件循环与异步
   - 事件循环
   - Event Loop
   - 微任务

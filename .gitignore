@@ -1,0 +1,64 @@
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/**/data.json
+.obsidian/cache
+
+# 依赖目录（内含大量README污染图谱）
+**/node_modules/
+
+# 项目代码文件（只保留README，其他代码不进入图谱）
+**/projects/**/*.go
+**/projects/**/*.js
+**/projects/**/*.ts
+**/projects/**/*.vue
+**/projects/**/*.html
+**/projects/**/*.css
+**/projects/**/package*.json
+**/projects/**/tailwind.config.*
+**/projects/**/postcss.config.*
+**/projects/**/vite.config.*
+**/projects/**/tsconfig.json
+**/projects/**/dist/
+**/projects/**/build/
+
+# 通用代码文件
+*.py
+*.java
+*.cpp
+*.c
+*.h
+*.rs
+*.rb
+*.php
+
+# 配置文件（大量存在，无知识价值）
+*.config.js
+*.config.ts
+*.config.json
+*.lock
+yarn.lock
+pnpm-lock.yaml
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*~
+
+# 构建输出
+dist/
+build/
+out/
+
+# 本地环境
+.env
+.env.local
+
+# 日志文件
+*.log
+logs/

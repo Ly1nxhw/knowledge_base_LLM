@@ -6,6 +6,7 @@ tags:
   - 超时控制
   - 取消信号
 aliases:
+  - Context机制
   - Go Context
   - Go 上下文
 phase: 2

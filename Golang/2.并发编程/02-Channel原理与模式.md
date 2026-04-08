@@ -7,6 +7,7 @@ tags:
   - pipeline
   - CSP
 aliases:
+  - Channel原理与模式
   - Go Channel
   - Go 通道
   - CSP 模型

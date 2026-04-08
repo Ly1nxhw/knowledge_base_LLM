@@ -6,6 +6,7 @@ tags:
   - API
   - JSON
 aliases:
+  - RESTful-API设计
   - Go REST API
   - RESTful 设计
 phase: 2

@@ -6,6 +6,7 @@ tags:
   - pprof
   - benchmark
 aliases:
+  - 性能优化与Profiling
   - Go 性能优化
   - Go Profiling
   - Go pprof

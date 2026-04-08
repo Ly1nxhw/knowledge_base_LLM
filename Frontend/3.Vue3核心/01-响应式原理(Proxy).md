@@ -5,6 +5,7 @@ tags:
   - 响应式
   - Proxy
 aliases:
+  - 响应式原理
   - Vue 响应式
   - Proxy 原理
   - 依赖收集

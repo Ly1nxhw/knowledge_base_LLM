@@ -3,6 +3,7 @@ tags:
   - MOC
   - golang
   - 知识图谱
+  - index
 aliases:
   - Go 知识图谱
   - Go 概念地图

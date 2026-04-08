@@ -7,6 +7,7 @@ tags:
   - SQL
   - ORM
 aliases:
+  - 数据库交互
   - Go GORM
   - Go 数据库
   - Go database/sql
