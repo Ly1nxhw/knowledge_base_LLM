@@ -277,7 +277,124 @@ const { count, increment, reset } = useCounter(10)
 
 ---
 
-## 五、关键要点总结
+## 五、defineModel (Vue 3.4+) — 简化双向绑定
+
+```vue
+<!-- 子组件 SearchInput.vue -->
+<script setup lang="ts">
+// 以前需要 defineProps + defineEmits 配合
+// 现在一行搞定：
+const modelValue = defineModel<string>({ default: '' })
+</script>
+
+<template>
+    <input :value="modelValue" @input="modelValue = $event.target.value" />
+</template>
+```
+
+```vue
+<!-- 父组件使用 -->
+<SearchInput v-model="searchText" />
+
+<!-- 多个 v-model -->
+<script setup lang="ts">
+const firstName = defineModel<string>('firstName')
+const lastName = defineModel<string>('lastName')
+</script>
+<!-- <UserForm v-model:firstName="first" v-model:lastName="last" /> -->
+```
+
+---
+
+## 六、defineExpose — 暴露组件内部方法
+
+```vue
+<!-- 子组件 FormDialog.vue -->
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const visible = ref(false)
+
+function open() { visible.value = true }
+function close() { visible.value = false }
+
+// setup 组件默认是封闭的，父组件无法访问内部
+// 必须用 defineExpose 显式暴露
+defineExpose({ open, close })
+</script>
+```
+
+```vue
+<!-- 父组件 -->
+<script setup lang="ts">
+import { ref } from 'vue'
+import FormDialog from './FormDialog.vue'
+
+const dialogRef = ref<InstanceType<typeof FormDialog>>()
+
+function handleClick() {
+    dialogRef.value?.open()  // 调用子组件暴露的方法
+}
+</script>
+
+<template>
+    <FormDialog ref="dialogRef" />
+    <button @click="handleClick">打开弹窗</button>
+</template>
+```
+
+---
+
+## 七、Composable 最佳实践
+
+### 7.1 命名规范
+
+```typescript
+// composable 文件以 use 开头
+// src/composables/useFetch.ts
+export function useFetch<T>(url: string | Ref<string>) {
+    const data = ref<T | null>(null)
+    const error = ref<Error | null>(null)
+    const loading = ref(false)
+    
+    async function execute() {
+        loading.value = true
+        error.value = null
+        try {
+            const urlStr = unref(url)  // 兼容 string 和 Ref<string>
+            const res = await fetch(urlStr)
+            if (!res.ok) throw new Error(`HTTP ${res.status}`)
+            data.value = await res.json()
+        } catch (e) {
+            error.value = e as Error
+        } finally {
+            loading.value = false
+        }
+    }
+    
+    // 如果 url 是 ref，自动监听变化重新请求
+    if (isRef(url)) {
+        watch(url, execute, { immediate: true })
+    } else {
+        execute()
+    }
+    
+    return { data, error, loading, execute }
+}
+```
+
+### 7.2 Composable vs Mixin 对比
+
+| | Composable | Mixin (Vue 2) |
+|---|-----------|--------------|
+| 命名冲突 | 不可能（变量独立） | 经常发生 |
+| 来源追踪 | 明确（import 可见） | 不透明（"魔法"混入） |
+| TypeScript | 完美支持 | 类型丢失 |
+| 逻辑复用 | 函数调用 | 对象合并 |
+
+---
+
+## 八、关键要点总结
 
 | 要点 | 描述 |
 |------|------|
@@ -287,6 +404,29 @@ const { count, increment, reset } = useCounter(10)
 | computed | 有缓存的派生数据 |
 | watch / watchEffect | 监听变化并执行副作用 |
 | Composables | 逻辑复用的最佳模式 |
+| defineModel | Vue 3.4+ 简化双向绑定 |
+| defineExpose | 暴露组件内部方法给父组件 |
+
+---
+
+## 九、常见面试题
+
+### Q1: watch 和 watchEffect 的区别？
+
+- **watch**：需要明确指定监听源，回调可以拿到新旧值，默认懒执行
+- **watchEffect**：自动追踪回调中用到的所有响应式数据，立即执行一次
+
+### Q2: computed 和 watch 什么时候用哪个？
+
+- **computed**：从已有数据**派生**新数据（有返回值、有缓存）
+- **watch**：数据变化时执行**副作用**（API 请求、DOM 操作、日志）
+
+### Q3: Composition API 比 Options API 好在哪？
+
+- **逻辑组织**：按功能组织代码，不按 data/methods/computed 分散
+- **逻辑复用**：composable 函数 vs mixin 的命名冲突和来源不透明
+- **TypeScript**：类型推断更好
+- **Tree-shaking**：未使用的 API 可被摇树优化
 
 ---
 

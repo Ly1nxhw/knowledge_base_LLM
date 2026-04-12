@@ -267,6 +267,254 @@ Grid 布局效果:
 
 ---
 
+## 八、Grid 高级用法
+
+### 8.1 命名区域布局 (grid-template-areas)
+
+```css
+.dashboard {
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "sidebar main   main"
+        "sidebar footer footer";
+    grid-template-columns: 250px 1fr 1fr;
+    grid-template-rows: 60px 1fr 40px;
+    min-height: 100vh;
+    gap: 8px;
+}
+
+.header  { grid-area: header;  }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main;    }
+.footer  { grid-area: footer;  }
+```
+
+### 8.2 auto-fill vs auto-fit — 响应式卡片
+
+```css
+/* auto-fill: 尽可能多列，空列保留空间 */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+/* auto-fit: 尽可能多列，空列被折叠（子项会拉伸填满） */
+.card-grid-fit {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+```
+
+> `repeat(auto-fill, minmax(250px, 1fr))` 是最常用的响应式卡片布局，不需要媒体查询即可自适应。
+
+---
+
+## 九、CSS 变量 (Custom Properties)
+
+```css
+/* 在 :root 上定义全局变量 */
+:root {
+    --color-primary: #3b82f6;
+    --color-bg: #ffffff;
+    --color-text: #1f2937;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 深色主题：重新赋值变量 */
+:root[data-theme="dark"] {
+    --color-primary: #60a5fa;
+    --color-bg: #0f172a;
+    --color-text: #e2e8f0;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* 使用变量 */
+.card {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    /* 可以在 calc() 中使用 */
+    padding: calc(var(--radius) / 2) var(--radius);
+}
+```
+
+```javascript
+// JS 切换主题
+document.documentElement.setAttribute('data-theme', 'dark');
+
+// JS 读取/设置 CSS 变量
+const root = document.documentElement;
+root.style.setProperty('--color-primary', '#ef4444');
+getComputedStyle(root).getPropertyValue('--color-primary');
+```
+
+---
+
+## 十、层叠上下文与 z-index
+
+### 10.1 什么是层叠上下文？
+
+层叠上下文 (Stacking Context) 决定了元素在 Z 轴方向上的堆叠顺序。以下属性会创建新的层叠上下文：
+
+```css
+/* 这些都会创建新的层叠上下文 */
+.creates-stacking-context {
+    position: relative; z-index: 1;  /* position + z-index（非 auto） */
+    opacity: 0.99;                   /* opacity < 1 */
+    transform: translateZ(0);        /* transform 非 none */
+    filter: blur(0);                 /* filter 非 none */
+    isolation: isolate;              /* isolation: isolate */
+}
+```
+
+### 10.2 层叠顺序（从低到高）
+
+```
+1. 背景和边框（层叠上下文根元素）
+2. z-index 为负值的子元素
+3. 块级盒子（普通流中的 block）
+4. 浮动盒子（float）
+5. 行内盒子（inline/inline-block）
+6. z-index: 0 / auto
+7. z-index 为正值的子元素
+```
+
+> **常见 bug**：两个元素的 z-index 比较，必须在**同一个层叠上下文**内才有效。父容器的 `z-index: 1` 会限制子元素的 z-index 范围。
+
+---
+
+## 十一、BFC（块格式化上下文）
+
+BFC (Block Formatting Context) 是一个独立的渲染区域，内部元素不影响外部。
+
+### 11.1 触发条件
+
+```css
+/* 以下任一条件都会创建 BFC */
+.bfc {
+    overflow: hidden;         /* 最常用的触发方式 */
+    overflow: auto;
+    display: flow-root;       /* 最纯粹的方式，无副作用 */
+    display: flex;
+    display: grid;
+    float: left;              /* 不推荐 */
+    position: absolute;
+}
+```
+
+### 11.2 BFC 解决的经典问题
+
+```css
+/* 问题1: margin 合并（两个相邻兄弟元素的 margin 会折叠） */
+.parent {
+    display: flow-root;  /* 创建 BFC，阻止子元素 margin 穿透 */
+}
+
+/* 问题2: 浮动元素导致父容器高度塌陷 */
+.clearfix {
+    display: flow-root;  /* 父容器变为 BFC，自动包含浮动子元素 */
+}
+
+/* 问题3: 文字环绕浮动元素 → 让文字区域变成 BFC */
+.text-area {
+    overflow: hidden;  /* 文字不再环绕左侧浮动元素 */
+}
+```
+
+---
+
+## 十二、媒体查询与响应式设计
+
+### 12.1 常用断点
+
+```css
+/* 移动优先：从小屏往上写 */
+.container { padding: 16px; }
+
+@media (min-width: 640px)  { /* sm: 手机横屏/小平板 */ }
+@media (min-width: 768px)  { /* md: 平板 */ }
+@media (min-width: 1024px) { /* lg: 笔记本 */ }
+@media (min-width: 1280px) { /* xl: 桌面 */ }
+@media (min-width: 1536px) { /* 2xl: 大屏 */ }
+
+/* 实战：响应式导航 */
+.nav { display: none; }
+.hamburger { display: block; }
+
+@media (min-width: 768px) {
+    .nav { display: flex; }
+    .hamburger { display: none; }
+}
+```
+
+### 12.2 其他媒体查询
+
+```css
+/* 深色模式偏好 */
+@media (prefers-color-scheme: dark) {
+    :root { --color-bg: #0f172a; }
+}
+
+/* 减少动画偏好（无障碍） */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
+
+/* 容器查询（CSS 新特性，比媒体查询更精确） */
+.card-container { container-type: inline-size; }
+
+@container (min-width: 400px) {
+    .card { flex-direction: row; }
+}
+```
+
+---
+
+## 十三、常见面试题
+
+### Q1: BFC 的触发条件和作用？
+
+- **触发**：`overflow: hidden/auto`、`display: flow-root/flex/grid`、`float`、`position: absolute/fixed`
+- **作用**：防止 margin 合并、包含浮动、阻止文字环绕
+
+### Q2: 实现水平垂直居中的方案有哪些？
+
+```css
+/* 方案1: Flex（最推荐） */
+.parent { display: flex; justify-content: center; align-items: center; }
+
+/* 方案2: Grid */
+.parent { display: grid; place-items: center; }
+
+/* 方案3: 绝对定位 + transform */
+.child { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* 方案4: 绝对定位 + margin auto */
+.child { position: absolute; inset: 0; margin: auto; width: 200px; height: 100px; }
+```
+
+### Q3: Flex: 1 代表什么？
+
+`flex: 1` 是 `flex-grow: 1; flex-shrink: 1; flex-basis: 0%` 的简写。意思是：在剩余空间中等比例分配，起始宽度为 0（纯粹按比例分配）。
+
+### Q4: `box-sizing: border-box` 和 `content-box` 的区别？
+
+- **`content-box`**（默认）：width/height 只包含内容，padding 和 border 额外增加总尺寸
+- **`border-box`**：width/height 包含 content + padding + border，总尺寸固定
+
+### Q5: CSS 选择器优先级如何计算？
+
+`!important > 内联样式(1000) > ID选择器(100) > 类/伪类/属性(10) > 标签/伪元素(1) > 通配符(0)`
+
+---
+
 ## 导航
 
 ⬅️ 上一篇 [[01-HTML语义化与DOM树|HTML与DOM]] ｜ ➡️ 下一篇 [[03-TailwindCSS快速入门|Tailwind 入门]] ｜ 🏠 [[MOC-Frontend知识图谱|前端知识图谱]]

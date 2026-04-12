@@ -141,6 +141,160 @@ Tailwind 采用 **移动端优先 (Mobile-First)** 原则。
 
 ---
 
+## 五、tailwind.config.js 自定义配置
+
+```javascript
+// tailwind.config.js
+/** @type {import('tailwindcss').Config} */
+export default {
+    content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
+    darkMode: 'class',  // 'class' 手动控制 | 'media' 跟随系统
+    theme: {
+        extend: {
+            // 扩展颜色（不覆盖默认色板）
+            colors: {
+                brand: {
+                    50:  '#eff6ff',
+                    500: '#3b82f6',
+                    900: '#1e3a5f',
+                },
+            },
+            // 扩展字体
+            fontFamily: {
+                sans: ['Inter', 'system-ui', 'sans-serif'],
+                mono: ['JetBrains Mono', 'monospace'],
+            },
+            // 扩展断点
+            screens: {
+                '3xl': '1920px',
+            },
+            // 扩展动画
+            animation: {
+                'fade-in': 'fadeIn 0.3s ease-in-out',
+            },
+            keyframes: {
+                fadeIn: {
+                    '0%': { opacity: '0' },
+                    '100%': { opacity: '1' },
+                },
+            },
+        },
+    },
+    plugins: [
+        require('@tailwindcss/typography'),  // prose 排版类
+        require('@tailwindcss/forms'),       // 表单美化
+    ],
+}
+```
+
+> 使用 `extend` 而非直接在 `theme` 下写，可以保留 Tailwind 默认色板而不是覆盖它。
+
+---
+
+## 六、@apply 指令与何时使用
+
+```css
+/* src/styles/components.css */
+@layer components {
+    /* 当一组类名在多个非组件的 HTML 元素中重复出现时使用 */
+    .btn-primary {
+        @apply rounded-lg bg-blue-500 px-4 py-2 text-white font-medium
+               hover:bg-blue-600 active:bg-blue-700
+               transition-colors duration-150;
+    }
+    
+    .input-field {
+        @apply rounded-lg border border-slate-300 bg-white px-3 py-2
+               text-slate-900 placeholder:text-slate-400
+               focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20
+               dark:border-slate-600 dark:bg-slate-800 dark:text-white;
+    }
+}
+```
+
+**何时用 @apply？**
+- **适合**：全局基础样式（按钮、输入框、徽章）在非框架 HTML 中复用
+- **不适合**：Vue/React 项目中，优先封装为组件 `<BaseButton>` 而非 @apply
+
+---
+
+## 七、JIT (Just-In-Time) 模式原理
+
+Tailwind v3+ 默认使用 JIT 引擎：
+
+```
+传统模式:
+  编译时生成完整 CSS（包含所有可能的类） → 然后用 PurgeCSS 删除未使用的
+  缺点：开发阶段 CSS 文件巨大（几 MB），编译慢
+
+JIT 模式:
+  扫描源码中实际使用的类 → 按需生成 CSS
+  优点：
+  ✅ 开发阶段 CSS 也是最小化的
+  ✅ 支持任意值 bg-[#1da1f2]、w-[calc(100%-2rem)]
+  ✅ 编译速度极快
+  ✅ 所有变体都可用（不需要在配置中手动启用）
+```
+
+```html
+<!-- JIT 支持任意值，不需要预定义 -->
+<div class="w-[calc(100vw-280px)] h-[37px] bg-[#1da1f2] grid-cols-[1fr_2fr_1fr]">
+    <!-- 任何值都可以写在方括号里 -->
+</div>
+```
+
+---
+
+## 八、实战布局案例
+
+### 8.1 Dashboard 侧边栏 + 内容区
+
+```html
+<div class="flex h-screen bg-slate-100 dark:bg-slate-900">
+    <!-- 侧边栏（固定宽度） -->
+    <aside class="w-64 flex-shrink-0 bg-slate-800 text-white p-4 space-y-2
+                  hidden md:block">
+        <h2 class="text-lg font-bold mb-4">Dashboard</h2>
+        <a href="#" class="block rounded-lg px-3 py-2 bg-blue-600">首页</a>
+        <a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700">用户</a>
+        <a href="#" class="block rounded-lg px-3 py-2 hover:bg-slate-700">设置</a>
+    </aside>
+    
+    <!-- 主内容区（自适应宽度） -->
+    <main class="flex-1 overflow-auto p-6">
+        <h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+            概览
+        </h1>
+        <!-- 响应式卡片网格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-xl bg-white dark:bg-slate-800 p-4 shadow-sm">
+                <p class="text-sm text-slate-500">用户总数</p>
+                <p class="text-3xl font-bold">1,234</p>
+            </div>
+            <!-- 更多卡片... -->
+        </div>
+    </main>
+</div>
+```
+
+---
+
+## 九、CSS 方案对比
+
+| 特性 | Tailwind CSS | CSS Modules | styled-components |
+|------|-------------|-------------|-------------------|
+| 方式 | 原子类 (Utility) | 模块化 CSS 文件 | JS 中写 CSS (CSS-in-JS) |
+| 作用域 | 全局类名 | 自动局部作用域 | 自动局部作用域 |
+| 运行时开销 | 无 | 无 | 有（生成样式） |
+| 动态样式 | 类名切换 | 条件拼接 | JS 变量插入 |
+| 学习曲线 | 需记忆类名 | 传统 CSS | 需学 tagged template |
+| 包体积 | 极小（JIT 按需） | 取决于使用 | 含运行时库 |
+| **推荐场景** | 快速开发、设计系统 | 传统项目 | 需要高度动态样式 |
+
+> **在 Vue 项目中**：`<style scoped>` + Tailwind 是最主流的组合方案。
+
+---
+
 ## 导航
 
 ⬅️ 上一篇 [[02-CSS盒模型与Flex网格布局|CSS 盒模型]] ｜ ➡️ 下一篇 [[04-JS基础语法与异步请求|JS基础语法]] ｜ 🏠 [[MOC-Frontend知识图谱|前端知识图谱]]

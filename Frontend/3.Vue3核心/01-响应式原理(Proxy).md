@@ -221,7 +221,82 @@ const { count } = toRefs(state);  // ✅ count 变成 ref，保持响应式
 
 ---
 
-## 五、关键要点总结
+## 五、effectScope — 批量管理副作用
+
+Vue 3.2+ 新增，在组件外（如 composable、store）统一管理副作用的生命周期：
+
+```typescript
+import { effectScope, ref, watch, computed } from 'vue'
+
+const scope = effectScope()
+
+scope.run(() => {
+    const count = ref(0)
+    const doubled = computed(() => count.value * 2)
+    
+    watch(count, (val) => console.log('count 变了:', val))
+    
+    // 所有在 scope.run 中创建的响应式副作用都属于这个 scope
+})
+
+// 一次性停止所有副作用（watch、computed 等）
+scope.stop()
+```
+
+> **Pinia 的 Store 就是基于 effectScope 实现的**，每个 Store 有自己的 scope，Store 被销毁时自动停止所有副作用。
+
+---
+
+## 六、shallowRef 与 shallowReactive
+
+```typescript
+import { shallowRef, shallowReactive, triggerRef } from 'vue'
+
+// shallowRef：只有 .value 的替换才会触发更新
+const list = shallowRef([1, 2, 3])
+list.value.push(4)          // ❌ 不会触发更新（深层修改无效）
+list.value = [...list.value, 4]  // ✅ 替换整个值才触发
+triggerRef(list)             // ✅ 手动触发更新（强制刷新）
+
+// shallowReactive：只有第一层属性是响应式的
+const state = shallowReactive({
+    user: { name: 'Alice' },  // user 本身的替换会触发
+    count: 0,
+})
+state.count++              // ✅ 第一层，触发更新
+state.user.name = 'Bob'   // ❌ 深层修改不触发
+state.user = { name: 'Bob' } // ✅ 替换整个对象触发
+```
+
+**使用场景**：大数据列表（如 1000+ 条数据）用 shallowRef 可以避免深层响应式的性能开销。
+
+---
+
+## 七、toRefs、toRaw、markRaw
+
+```typescript
+import { reactive, toRefs, toRaw, markRaw } from 'vue'
+
+// toRefs：将 reactive 对象的每个属性转成独立的 ref
+const state = reactive({ name: 'Alice', age: 25 })
+const { name, age } = toRefs(state)
+// name.value === 'Alice'，且和 state.name 双向同步
+// 常用于 composable 返回值的解构
+
+// toRaw：获取 Proxy 背后的原始对象
+const raw = toRaw(state)
+// raw === 传给 reactive() 的那个原始对象
+// 适合传给不需要响应式的第三方库
+
+// markRaw：标记对象永远不被转为响应式
+import * as THREE from 'three'
+const scene = markRaw(new THREE.Scene())
+const state = reactive({ scene }) // scene 不会被 Proxy 包装
+```
+
+---
+
+## 八、关键要点总结
 
 | 要点 | 描述 |
 |------|------|
@@ -230,6 +305,39 @@ const { count } = toRefs(state);  // ✅ count 变成 ref，保持响应式
 | 依赖收集 | 渲染时读取数据 → track() 记录谁依赖了什么 |
 | 派发更新 | 数据修改 → trigger() 通知所有依赖方重新执行 |
 | ref vs reactive | ref 包单值(.value)，reactive 包对象 |
+| effectScope | 批量管理副作用，Pinia 的基础 |
+| shallow 系列 | 只追踪第一层，优化大数据性能 |
+
+---
+
+## 九、常见面试题
+
+### Q1: ref 和 reactive 的区别？什么时候用哪个？
+
+- `ref`：可以包任何类型，通过 `.value` 访问，模板中自动解包，适合原始值
+- `reactive`：只能包对象/数组，直接访问属性，解构会丢失响应性
+- **官方推荐统一用 ref**，因为 ref 更一致、更不容易出错
+
+### Q2: 为什么解构 reactive 会丢失响应性？
+
+```typescript
+const state = reactive({ count: 0 })
+let { count } = state  // ❌ count 现在是普通数字 0，不是响应式的
+count++                 // 不会触发视图更新
+
+// 正确做法
+const { count } = toRefs(state) // count 是 Ref<number>
+count.value++                    // ✅ 触发更新
+```
+
+### Q3: Vue 3 响应式相比 Vue 2 有哪些改进？
+
+| | Vue 2 (defineProperty) | Vue 3 (Proxy) |
+|---|---|---|
+| 新增属性 | ❌ 需 Vue.set | ✅ 自动检测 |
+| 删除属性 | ❌ 需 Vue.delete | ✅ 自动检测 |
+| 数组索引 | ❌ 需重写方法 | ✅ 自动检测 |
+| 性能 | 初始化递归劫持 | 惰性劫持（访问时才代理） |
 
 ---
 

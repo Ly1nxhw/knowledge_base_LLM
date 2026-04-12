@@ -275,7 +275,87 @@ const routes = [
 
 ---
 
-## 七、关键要点总结
+## 七、动态路由 addRoute — 权限路由
+
+```typescript
+// 根据用户权限动态添加路由（后台管理系统常用）
+const router = useRouter()
+
+async function initDynamicRoutes() {
+    const userStore = useUserStore()
+    const permissions = await fetchUserPermissions()
+    
+    // 根据权限动态注册路由
+    if (permissions.includes('admin')) {
+        router.addRoute({
+            path: '/admin',
+            component: () => import('@/views/Admin.vue'),
+            children: [
+                { path: 'users', component: () => import('@/views/admin/Users.vue') },
+                { path: 'settings', component: () => import('@/views/admin/Settings.vue') },
+            ]
+        })
+    }
+    
+    // 删除路由
+    const removeRoute = router.addRoute({ path: '/temp', component: Temp })
+    removeRoute() // 调用返回值即可删除
+    
+    // 检查路由是否存在
+    router.hasRoute('admin') // true/false
+}
+```
+
+---
+
+## 八、滚动行为控制
+
+```typescript
+const router = createRouter({
+    history: createWebHistory(),
+    routes,
+    
+    scrollBehavior(to, from, savedPosition) {
+        // 浏览器后退/前进时恢复位置
+        if (savedPosition) return savedPosition
+        
+        // 有锚点跳到锚点
+        if (to.hash) return { el: to.hash, behavior: 'smooth' }
+        
+        // 默认回到顶部
+        return { top: 0, behavior: 'smooth' }
+    },
+})
+```
+
+---
+
+## 九、路由过渡动画
+
+```vue
+<template>
+    <router-view v-slot="{ Component, route }">
+        <transition :name="route.meta.transition || 'fade'" mode="out-in">
+            <keep-alive :include="cachedViews">
+                <component :is="Component" :key="route.path" />
+            </keep-alive>
+        </transition>
+    </router-view>
+</template>
+
+<style>
+.fade-enter-active, .fade-leave-active {
+    transition: opacity 0.3s ease;
+}
+.fade-enter-from, .fade-leave-to {
+    opacity: 0;
+}
+</style>
+```
+
+---
+
+## 十、关键要点总结
 
 | 要点 | 描述 |
 |------|------|
@@ -285,9 +365,36 @@ const routes = [
 | 导航守卫 | beforeEach 检查权限，相当于中间件 |
 | 懒加载 | `() => import(...)` 按需加载，优化首屏 |
 | 嵌套路由 | children 实现布局共享 |
+| addRoute | 动态添加/删除路由（权限系统） |
+| scrollBehavior | 控制路由切换后的滚动位置 |
+
+---
+
+## 十一、常见面试题
+
+### Q1: hash 模式和 history 模式的区别？
+
+| | Hash 模式 | History 模式 |
+|---|----------|-------------|
+| URL 形式 | `/#/about` | `/about` |
+| 原理 | `hashchange` 事件 | `pushState/popstate` |
+| 服务器配置 | 不需要 | 需要配置回退到 index.html |
+| SEO | 不友好 | 友好 |
+| 兼容性 | IE 全支持 | IE10+ |
+
+### Q2: 如何实现路由权限控制？
+
+1. **静态路由**：所有人可见的路由（登录页、404）
+2. **动态路由**：登录后根据角色用 `addRoute` 动态注册
+3. **守卫拦截**：`beforeEach` 检查是否登录 + 是否有权限
+4. **菜单控制**：前端根据权限列表过滤侧边栏菜单
+
+### Q3: 路由懒加载的原理？
+
+`() => import('./Page.vue')` 利用了 Vite/Webpack 的代码分割（code splitting），每个懒加载路由会生成独立的 JS chunk，只在用户访问时才下载。
 
 ---
 
 ## 导航
 
-⬅️ 上一篇 [[03-组件通信与Pinia状态管理]] ｜ 🏠 [[MOC-Frontend知识图谱|前端知识图谱]]
+⬅️ 上一篇 [[03-组件通信与Pinia状态管理]] ｜ ➡️ 下一篇 [[05-Slot插槽与高级组件模式]] ｜ 🏠 [[MOC-Frontend知识图谱|前端知识图谱]]

@@ -39,6 +39,8 @@ Web 底座              JS 原理 + TS          Vue 3 体系           AI 工程
 | [[04-JS基础语法与异步请求]] | let/const、箭头函数、DOM 操作、Fetch |
 | [[05-JS核心语法补全]] | 数组方法、解构、展开、模块系统、this |
 | [[06-浏览器渲染原理]] | 渲染流水线、关键渲染路径、性能优化 |
+| [[07-Web Storage与浏览器API]] | localStorage/Cookie/IndexedDB、Web Worker、Observer API |
+| [[08-错误处理与调试技巧]] | Error 类型、全局错误捕获、Chrome DevTools、Source Map |
 
 ## Phase 1：JavaScript 进阶 + TypeScript
 
@@ -47,7 +49,12 @@ Web 底座              JS 原理 + TS          Vue 3 体系           AI 工程
 | [[01-闭包与作用域链]] | 执行上下文、词法作用域、闭包应用（防抖）|
 | [[02-原型链与ES6类]] | 原型链查找、class 语法糖、继承 |
 | [[03-事件循环(EventLoop)与异步]] | 宏任务/微任务、单线程模型、async/await |
-| [[01-基础类型与接口]] | TS 类型、泛型、类型收窄、条件类型 |
+| [[04-Promise深入与异步模式]] | Promise 静态方法、并发控制、错误传播、手写 Promise |
+| [[05-Proxy与Reflect元编程]] | Proxy 13 种拦截器、Reflect、Vue 3 响应式基石 |
+| [[06-JS设计模式精选]] | 单例、观察者、发布订阅、策略、代理、装饰器 |
+| [[01-基础类型与接口]] | TS 类型、泛型、类型收窄、条件类型、映射类型 |
+| [[02-泛型与高级类型]] | 泛型约束、交叉类型、索引类型、条件类型分发、infer |
+| [[03-类型体操与实战技巧]] | 递归类型、状态机类型、tsconfig、声明文件 |
 
 ## Phase 2：Vue 3 核心
 

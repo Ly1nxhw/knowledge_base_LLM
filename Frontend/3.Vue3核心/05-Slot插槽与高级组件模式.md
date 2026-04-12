@@ -254,7 +254,107 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
 ---
 
-## 六、关键要点总结
+## 六、Teleport — 传送门
+
+将组件的 DOM 渲染到任意位置（常用于弹窗、通知、全屏遮罩）：
+
+```vue
+<template>
+    <button @click="showModal = true">打开弹窗</button>
+    
+    <!-- 渲染到 body 下，不受父组件 CSS overflow/z-index 影响 -->
+    <Teleport to="body">
+        <div v-if="showModal" class="modal-overlay">
+            <div class="modal-content">
+                <h2>弹窗标题</h2>
+                <p>弹窗内容</p>
+                <button @click="showModal = false">关闭</button>
+            </div>
+        </div>
+    </Teleport>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+const showModal = ref(false)
+</script>
+```
+
+> `<Teleport to="#modals">` 可以传送到任意 CSS 选择器匹配的元素中。
+
+---
+
+## 七、Suspense — 异步组件加载
+
+```vue
+<template>
+    <Suspense>
+        <!-- 异步组件加载完成后显示 -->
+        <template #default>
+            <AsyncDashboard />
+        </template>
+        
+        <!-- 加载中的占位内容 -->
+        <template #fallback>
+            <div class="flex items-center justify-center h-64">
+                <span class="animate-spin text-2xl">⏳</span>
+                <span class="ml-2">加载中...</span>
+            </div>
+        </template>
+    </Suspense>
+</template>
+
+<script setup>
+// 异步 setup 组件（顶层 await）
+const AsyncDashboard = defineAsyncComponent(() =>
+    import('./Dashboard.vue')
+)
+</script>
+```
+
+```vue
+<!-- Dashboard.vue — 异步 setup -->
+<script setup lang="ts">
+// 顶层 await：组件会等待数据加载完才渲染
+const data = await fetch('/api/dashboard').then(r => r.json())
+</script>
+```
+
+---
+
+## 八、递归组件 — 树形结构
+
+```vue
+<!-- TreeNode.vue -->
+<script setup lang="ts">
+interface TreeItem {
+    label: string
+    children?: TreeItem[]
+}
+
+defineProps<{ items: TreeItem[]; depth?: number }>()
+</script>
+
+<template>
+    <ul :style="{ paddingLeft: (depth || 0) * 16 + 'px' }">
+        <li v-for="item in items" :key="item.label">
+            <span>{{ item.label }}</span>
+            <!-- 递归调用自身 -->
+            <TreeNode
+                v-if="item.children?.length"
+                :items="item.children"
+                :depth="(depth || 0) + 1"
+            />
+        </li>
+    </ul>
+</template>
+```
+
+> Vue SFC 的组件名默认就是文件名，所以 `TreeNode.vue` 可以直接在模板中用 `<TreeNode>`。
+
+---
+
+## 九、关键要点总结
 
 | 模式 | 用途 | 核心语法 |
 |------|------|---------|
@@ -262,9 +362,43 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 | 具名插槽 | 多个定制区域 | `<slot name="x" />` + `<template #x>` |
 | 作用域插槽 | 子组件暴露数据给父组件渲染 | `<slot :data="x" />` + `v-slot="{ data }"` |
 | 组件 v-model | 双向绑定语法糖 | `modelValue` prop + `update:modelValue` emit |
+| Teleport | 渲染到任意 DOM 位置 | `<Teleport to="body">` |
+| Suspense | 异步组件加载管理 | `#default` + `#fallback` |
+| 递归组件 | 树形结构渲染 | 组件模板中引用自身 |
+
+---
+
+## 十、常见面试题
+
+### Q1: 插槽的编译结果是什么？
+
+```javascript
+// <MyComponent>
+//   <template #header>标题</template>
+//   <template #default>内容</template>
+// </MyComponent>
+
+// 编译为：
+h(MyComponent, null, {
+    header: () => '标题',      // 具名插槽 = 返回 VNode 的函数
+    default: () => '内容',
+})
+// 插槽本质上就是函数！作用域插槽就是接收参数的函数。
+```
+
+### Q2: Teleport 和直接放在 body 下有什么区别？
+
+Teleport 只是移动了 DOM 的渲染位置，组件的**逻辑（props、emit、生命周期）仍然属于父组件树**。这意味着 provide/inject、事件冒泡等都正常工作。
+
+### Q3: 如何优化长列表渲染？
+
+- **虚拟滚动**：只渲染可见区域的 DOM（使用 `vue-virtual-scroller`）
+- **`v-memo`**：缓存列表项的渲染结果
+- **`shallowRef`**：避免深层响应式追踪
+- **分页/无限滚动**：限制单次渲染数量
 
 ---
 
 ## 导航
 
-⬅️ 上一篇 [[04-Vue-Router路由体系]] ｜ 🏠 [[MOC-Frontend知识图谱|前端知识图谱]]
+⬅️ 上一篇 [[04-Vue-Router路由体系]] ｜ ➡️ 下一篇 [[06-性能优化实战]] ｜ 🏠 [[MOC-Frontend知识图谱|前端知识图谱]]

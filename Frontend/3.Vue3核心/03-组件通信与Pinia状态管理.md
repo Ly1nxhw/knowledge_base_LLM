@@ -273,7 +273,61 @@ const userStore = useUserStore()
 
 ---
 
-## 六、关键要点总结
+## 六、Pinia 插件系统
+
+### 6.1 持久化插件
+
+```typescript
+// plugins/pinia-persist.ts
+import type { PiniaPluginContext } from 'pinia'
+
+export function piniaLocalStorage({ store }: PiniaPluginContext) {
+    // 从 localStorage 恢复数据
+    const saved = localStorage.getItem(store.$id)
+    if (saved) {
+        store.$patch(JSON.parse(saved))
+    }
+    
+    // 每次状态变化时自动保存
+    store.$subscribe((mutation, state) => {
+        localStorage.setItem(store.$id, JSON.stringify(state))
+    })
+}
+
+// main.ts
+const pinia = createPinia()
+pinia.use(piniaLocalStorage)
+app.use(pinia)
+```
+
+> **实际项目推荐**使用 `pinia-plugin-persistedstate` 插件，支持 sessionStorage、加密等高级配置。
+
+### 6.2 Store 之间互相调用
+
+```typescript
+// stores/user.ts
+export const useUserStore = defineStore('user', () => {
+    const name = ref('Guest')
+    return { name }
+})
+
+// stores/cart.ts
+export const useCartStore = defineStore('cart', () => {
+    const userStore = useUserStore()  // 直接在 store 中调用其他 store
+    
+    const items = ref<CartItem[]>([])
+    
+    const summary = computed(() => 
+        `${userStore.name} 的购物车有 ${items.value.length} 件商品`
+    )
+    
+    return { items, summary }
+})
+```
+
+---
+
+## 七、关键要点总结
 
 | 通信方式 | 使用场景 | 核心 API |
 |---------|---------|---------|
@@ -281,6 +335,43 @@ const userStore = useUserStore()
 | Emit | 子 → 父 | `defineEmits<T>()` |
 | Provide/Inject | 跨层级 | `provide()` / `inject()` |
 | Pinia | 全局共享 | `defineStore()` |
+| Pinia 插件 | 持久化/日志/扩展 | `pinia.use(plugin)` |
+
+---
+
+## 八、常见面试题
+
+### Q1: Pinia 和 Vuex 的区别？
+
+| | Pinia | Vuex 4 |
+|---|-------|--------|
+| API 风格 | Composition API | Options API |
+| mutations | 没有（直接修改 state） | 必须通过 mutation |
+| TypeScript | 完美推断 | 需要大量类型声明 |
+| 模块 | 扁平 store，按需导入 | 嵌套 module |
+| 体积 | ~1KB | ~10KB |
+
+### Q2: 什么场景用 Provide/Inject 而不用 Pinia？
+
+- **组件库内部**：UI 组件库（如 Element Plus 的 Form/FormItem）用 provide/inject 在组件树内部传递上下文
+- **主题系统**：在应用根组件 provide 主题配置
+- **非全局、仅限某个组件子树**的状态共享
+
+### Q3: defineProps 和 withDefaults 的用法？
+
+```typescript
+// 带默认值的 Props 定义
+interface Props {
+    title: string
+    count?: number
+    items?: string[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    count: 0,
+    items: () => [],  // 引用类型默认值必须用函数
+})
+```
 
 ---
 

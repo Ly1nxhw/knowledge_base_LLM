@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "5f993319b62e8bf6",
+        "id": "40e6eab6421c8a62",
         "type": "tabs",
         "children": [
           {
-            "id": "4fc54b8c8a1c9e83",
+            "id": "229c3cbd4c2a093a",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Golang/1.语言基础/01-类型系统与变量.md",
+                "file": "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": true,
                 "backlinkOpts": {
-                  "collapseAll": true,
+                  "collapseAll": false,
                   "extraContext": false,
                   "sortOrder": "alphabetical",
                   "showSearch": false,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "01-类型系统与变量"
+              "title": "04-JS基础语法与异步请求"
             }
           }
         ]
@@ -88,7 +88,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 218.5
   },
   "right": {
     "id": "ab2c6edba595f2d6",
@@ -104,13 +104,75 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Golang/1.语言基础/01-类型系统与变量.md",
+                "file": "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "01-类型系统与变量 的大纲"
+              "title": "04-JS基础语法与异步请求 的大纲"
+            }
+          },
+          {
+            "id": "7849a56cdc795416",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "04-JS基础语法与异步请求 的反向链接列表"
+            }
+          },
+          {
+            "id": "8687cd3ac91f8e52",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "04-JS基础语法与异步请求 的出链列表"
+            }
+          },
+          {
+            "id": "49a563a30f46dd12",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "047e495131889a5e",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
             }
           }
         ]
@@ -131,38 +193,42 @@
       "workspaces:管理工作区布局": false
     }
   },
-  "active": "4fc54b8c8a1c9e83",
+  "active": "229c3cbd4c2a093a",
   "lastOpenFiles": [
+    "Frontend/2.TypeScript/03-类型体操与实战技巧.md",
+    "Frontend/2.TypeScript/02-泛型与高级类型.md",
+    "Frontend/1.JavaScript进阶/06-JS设计模式精选.md",
+    "Frontend/1.JavaScript进阶/05-Proxy与Reflect元编程.md",
+    "Frontend/1.JavaScript进阶/04-Promise深入与异步模式.md",
+    "Frontend/0.Web基础/08-错误处理与调试技巧.md",
+    "Frontend/0.Web基础/07-Web Storage与浏览器API.md",
+    "Frontend/0.Web基础/01-HTML语义化与DOM树.md",
+    "code/concurrency_patterns.md",
+    "media/downloads.png.md",
+    "未命名.canvas",
+    "llm_task.md",
+    "llm_implementation_plan.md",
+    "implementation_plan.md",
+    "Golang README.md",
+    "Golang/1.语言基础/01-类型系统与变量.md",
     "LLM/2.神经网络/01-前馈网络与反向传播.md",
     "Frontend/README.md",
     "Frontend/3.Vue3核心/01-响应式原理(Proxy).md",
     "Frontend/3.Vue3核心/04-Vue-Router路由体系.md",
     "Golang/2.并发编程/README.md",
-    "Golang README.md",
-    "未命名.canvas",
-    "Golang/1.语言基础/01-类型系统与变量.md",
-    "media/downloads.png.md",
     "Golang/README.md",
-    "code/concurrency_patterns.md",
     "code",
     "Frontend/projects/tailwind-landing-page/node_modules/arg/LICENSE.md",
     "Frontend/projects/tailwind-landing-page/node_modules/postcss-selector-parser/API.md",
     "Frontend/projects/tailwind-landing-page/node_modules/@alloc/quick-lru/readme.md",
     "Golang/5.底层原理/02-接口底层实现.md",
     "LLM/README.md",
-    "Frontend/projects/tailwind-landing-page/node_modules/hasown/README.md",
     "media",
-    "Frontend/projects/tailwind-landing-page/node_modules/resolve/SECURITY.md",
-    "implementation_plan.md",
-    "Golang/MOC-Go知识图谱.md",
-    "Golang/1.语言基础/02-控制流与函数.md",
     "Frontend",
     "LLM/4.大模型工程化实践",
     "LLM/3.Transformer",
     "LLM/2.神经网络",
     "LLM/1.机器学习",
-    "LLM/未命名.md",
-    "Golang/笔记.md",
     "LLM",
     "Js&Ts&&VUE",
     "Golang"

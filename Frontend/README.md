@@ -32,10 +32,14 @@ Web 底座              JS 原理 + TS          Vue 3 体系           AI 工程
 
 | # | 笔记 | 核心概念 |
 |---|------|---------|
-| 01 | [[01-HTML语义化与DOM树]] | 语义标签、DOM 树结构、SEO |
-| 02 | [[02-CSS盒模型与Flex网格布局]] | 盒模型四层、Flex 弹性布局、定位 |
-| 03 | [[03-TailwindCSS快速入门]] | Utility-first、响应式前缀、暗色模式 |
-| 04 | [[04-JS基础语法与异步请求]] | let/const、箭头函数、DOM 操作、Fetch |
+| 01 | [[01-HTML语义化与DOM树]] | 语义标签、DOM 树、SEO、ARIA、表单高级用法 |
+| 02 | [[02-CSS盒模型与Flex网格布局]] | 盒模型、Flex/Grid、CSS 变量、BFC、媒体查询 |
+| 03 | [[03-TailwindCSS快速入门]] | Utility-first、JIT、@apply、插件机制 |
+| 04 | [[04-JS基础语法与异步请求]] | 数据类型、类型转换、DOM 操作、Fetch、正则 |
+| 05 | [[05-JS核心语法补全]] | 数组方法、ES Modules、WeakMap、迭代器/生成器 |
+| 06 | [[06-浏览器渲染原理]] | 渲染流水线、Web Vitals、Lighthouse、Service Worker |
+| 07 | [[07-Web Storage与浏览器API]] | localStorage/Cookie/IndexedDB、Web Worker、Observer |
+| 08 | [[08-错误处理与调试技巧]] | Error 类型、DevTools、Source Map、全局错误捕获 |
 
 **🛠️ 项目**: Tailwind Landing Page → `projects/tailwind-landing-page/`
 
@@ -45,10 +49,15 @@ Web 底座              JS 原理 + TS          Vue 3 体系           AI 工程
 
 | # | 笔记 | 核心概念 |
 |---|------|---------|
-| 01 | [[01-闭包与作用域链]] | 执行上下文、词法作用域、防抖/节流 |
-| 02 | [[02-原型链与ES6类]] | 原型链查找、class 语法糖、继承 |
-| 03 | [[03-事件循环(EventLoop)与异步]] | 宏/微任务、Event Loop、async/await 本质 |
-| 04 | [[01-基础类型与接口]] | TS 类型、Interface、泛型、Utility Types |
+| 01 | [[01-闭包与作用域链]] | 闭包、防抖/节流、柯里化、偏函数、手写 bind |
+| 02 | [[02-原型链与ES6类]] | 原型链、私有字段 #、Mixin、手写 new/instanceof |
+| 03 | [[03-事件循环(EventLoop)与异步]] | 宏/微任务、Node.js 事件循环、async 演进历程 |
+| 04 | [[04-Promise深入与异步模式]] | Promise 静态方法、并发控制、手写 Promise |
+| 05 | [[05-Proxy与Reflect元编程]] | 13 种拦截器、Reflect、Vue 3 响应式基石 |
+| 06 | [[06-JS设计模式精选]] | 单例、观察者、发布订阅、策略、代理、装饰器 |
+| 07 | [[01-基础类型与接口]] | TS 类型、泛型、映射类型、模板字面量类型 |
+| 08 | [[02-泛型与高级类型]] | 泛型约束、交叉类型、索引类型、条件类型分发、infer |
+| 09 | [[03-类型体操与实战技巧]] | 递归类型、状态机类型、tsconfig、声明文件 |
 
 ---
 
@@ -56,10 +65,13 @@ Web 底座              JS 原理 + TS          Vue 3 体系           AI 工程
 
 | # | 笔记 | 核心概念 |
 |---|------|---------|
-| 01 | [[01-响应式原理(Proxy)]] | Proxy 代理、依赖收集/派发更新、ref vs reactive |
-| 02 | [[02-组件化思想与组合式API]] | `<script setup>`、computed/watch、Composables |
-| 03 | [[03-组件通信与Pinia状态管理]] | Props/Emit/Provide/Inject、Pinia Store |
-| 04 | [[04-Vue-Router路由体系]] | SPA 路由、导航守卫、懒加载 |
+| 01 | [[01-响应式原理(Proxy)]] | Proxy、effectScope、shallowRef、toRefs/toRaw |
+| 02 | [[02-虚拟DOM与Diff算法]] | VNode、PatchFlag、Block Tree、Vue vs React Diff |
+| 03 | [[02-组件化思想与组合式API]] | defineModel、defineExpose、Composable 最佳实践 |
+| 04 | [[03-组件通信与Pinia状态管理]] | Props/Emit、Pinia 插件系统、Store 互调 |
+| 05 | [[04-Vue-Router路由体系]] | addRoute 权限路由、滚动行为、路由过渡动画 |
+| 06 | [[05-Slot插槽与高级组件模式]] | Teleport、Suspense、递归组件 |
+| 07 | [[06-性能优化实战]] | SSR/SSG、Vite 构建优化、v-memo |
 
 **🛠️ 项目**: Vue Dashboard → `projects/dashboard-app/`
 

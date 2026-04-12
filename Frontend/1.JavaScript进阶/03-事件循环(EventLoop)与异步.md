@@ -195,7 +195,114 @@ result := <-ch                  const result = await fetch(url)
 
 ---
 
-## 七、关键要点总结
+## 七、Node.js 事件循环 vs 浏览器事件循环
+
+Node.js 的事件循环基于 libuv，有更细粒度的阶段：
+
+```
+Node.js 事件循环的 6 个阶段：
+
+┌───────────────────────┐
+│        timers          │  ← setTimeout/setInterval 回调
+├───────────────────────┤
+│    pending callbacks   │  ← 系统级回调（如 TCP 错误）
+├───────────────────────┤
+│     idle, prepare      │  ← 内部使用
+├───────────────────────┤
+│         poll           │  ← I/O 回调（fs.readFile 等）
+├───────────────────────┤
+│        check           │  ← setImmediate() 回调
+├───────────────────────┤
+│    close callbacks     │  ← socket.on('close') 等
+└───────────────────────┘
+
+每个阶段之间都会清空微任务队列！
+```
+
+### Node.js 特有 API
+
+```javascript
+// setImmediate — 在 poll 阶段完成后立即执行（check 阶段）
+setImmediate(() => console.log('setImmediate'));
+
+// process.nextTick — 比所有微任务都优先（每个阶段切换前执行）
+process.nextTick(() => console.log('nextTick'));
+
+// 优先级：process.nextTick > Promise.then > setImmediate > setTimeout
+```
+
+```javascript
+// 经典面试题：输出顺序是什么？
+setTimeout(() => console.log('timeout'), 0);
+setImmediate(() => console.log('immediate'));
+
+// 答案：不确定！取决于进入事件循环时 timer 是否已到期
+// 但在 I/O 回调中，setImmediate 一定先于 setTimeout：
+const fs = require('fs');
+fs.readFile(__filename, () => {
+    setTimeout(() => console.log('timeout'), 0);
+    setImmediate(() => console.log('immediate'));
+    // 一定是 immediate 先输出
+});
+```
+
+---
+
+## 八、async/await 的演化历程
+
+```
+回调地狱 → Promise 链 → Generator + co → async/await
+
+// 1. 回调地狱（2010年代）
+getUser(id, (user) => {
+    getPosts(user.id, (posts) => {
+        getComments(posts[0].id, (comments) => {
+            // 嵌套越来越深...
+        });
+    });
+});
+
+// 2. Promise 链（ES2015）
+getUser(id)
+    .then(user => getPosts(user.id))
+    .then(posts => getComments(posts[0].id))
+    .then(comments => console.log(comments));
+
+// 3. Generator + co 库（过渡方案）
+const co = require('co');
+co(function* () {
+    const user = yield getUser(id);
+    const posts = yield getPosts(user.id);
+    const comments = yield getComments(posts[0].id);
+});
+
+// 4. async/await（ES2017，Generator + Promise 的语法糖）
+async function main() {
+    const user = await getUser(id);
+    const posts = await getPosts(user.id);
+    const comments = await getComments(posts[0].id);
+}
+```
+
+---
+
+## 九、queueMicrotask
+
+```javascript
+// ES2020 标准化的微任务 API（比 Promise.resolve().then 更语义化）
+queueMicrotask(() => {
+    console.log('微任务执行');
+});
+
+// 等价于（但更清晰）：
+Promise.resolve().then(() => {
+    console.log('微任务执行');
+});
+```
+
+---
+
+## 十、关键要点总结
 
 | 要点 | 描述 |
 |------|------|
@@ -204,6 +311,34 @@ result := <-ch                  const result = await fetch(url)
 | 清空微任务 | 每轮循环必须把微任务队列全部清空 |
 | await 本质 | 后面的代码变成 Promise.then 微任务 |
 | 不要阻塞 | 长时间计算用 Web Worker 移到后台线程 |
+| Node vs 浏览器 | Node 有 6 个阶段 + setImmediate + process.nextTick |
+
+### 更多面试题
+
+**Q: 以下代码输出顺序？**
+
+```javascript
+async function async1() {
+    console.log('async1 start');
+    await async2();
+    console.log('async1 end');
+}
+async function async2() {
+    console.log('async2');
+}
+console.log('script start');
+setTimeout(() => console.log('setTimeout'), 0);
+async1();
+new Promise((resolve) => {
+    console.log('promise1');
+    resolve();
+}).then(() => console.log('promise2'));
+console.log('script end');
+
+// 输出顺序：
+// script start → async1 start → async2 → promise1 → script end
+// → async1 end → promise2 → setTimeout
+```
 
 ---
 
