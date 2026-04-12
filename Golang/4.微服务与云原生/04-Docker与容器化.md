@@ -223,6 +223,30 @@ vendor/
 
 ---
 
+## 六、面试高频考点
+
+**Q1: Docker 容器和虚拟机有什么区别？**
+
+**A**: 容器共享宿主机内核（通过 namespace 隔离进程/网络/文件系统，通过 cgroup 限制资源），启动秒级、开销极小。虚拟机有独立内核（Hypervisor 模拟硬件），启动分钟级、资源开销大。容器更轻量但隔离性弱于 VM。
+
+**Q2: Go 应用的 Dockerfile 最佳实践？**
+
+**A**: ① 多阶段构建（builder 阶段编译 + 最终 scratch/distroless 运行）② `CGO_ENABLED=0` 静态编译 ③ 非 root 用户运行 ④ 添加 HEALTHCHECK ⑤ `.dockerignore` 排除无关文件 ⑥ `-ldflags="-s -w"` 减小二进制体积。最终镜像可控制在 15-25MB。
+
+**Q3: Docker 镜像分层机制是什么？为什么 COPY go.mod 要单独一层？**
+
+**A**: 每条 Dockerfile 指令创建一层，层可缓存复用。`COPY go.mod go.sum` 单独一层 + `RUN go mod download` 可以在依赖不变时命中缓存，避免每次代码修改都重新下载依赖。依赖层变化频率远低于源码层。
+
+**Q4: scratch 和 alpine 作为基础镜像有什么区别？怎么选？**
+
+**A**: scratch 是空镜像（0MB），最小但没有 shell、没有 CA 证书、无法 exec 进入调试。alpine 约 5MB，包含 musl libc、busybox shell、apk 包管理。生产环境推荐 distroless（介于两者之间，有 CA 证书但无 shell）。
+
+**Q5: Docker Compose 中 `depends_on` 能保证服务就绪吗？**
+
+**A**: 不能。`depends_on` 只保证容器启动顺序，不保证服务就绪。需配合 `condition: service_healthy` + `healthcheck` 使用，或在应用代码中实现连接重试逻辑。
+
+---
+
 ## 导航
 
 ⬅️ 上一篇 [[03-消息队列]] ｜ ➡️ 下一篇 [[05-Kubernetes基础]] ｜ 🏠 [[Golang README|Go 学习路线图]]

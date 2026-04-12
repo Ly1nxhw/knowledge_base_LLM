@@ -11,24 +11,10 @@
             "id": "229c3cbd4c2a093a",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Frontend/0.Web基础/05-JS核心语法补全.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "05-JS核心语法补全"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "关系图谱"
             }
           }
         ]
@@ -104,13 +90,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Frontend/0.Web基础/05-JS核心语法补全.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "05-JS核心语法补全 的大纲"
+              "title": "大纲"
             }
           },
           {
@@ -119,7 +104,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Frontend/0.Web基础/05-JS核心语法补全.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -129,7 +113,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "05-JS核心语法补全 的反向链接列表"
+              "title": "反向链接"
             }
           },
           {
@@ -138,12 +122,11 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Frontend/0.Web基础/05-JS核心语法补全.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "05-JS核心语法补全 的出链列表"
+              "title": "出链"
             }
           },
           {
@@ -195,6 +178,12 @@
   },
   "active": "229c3cbd4c2a093a",
   "lastOpenFiles": [
+    "LLM/papers/Attention-Is-All-You-Need.md",
+    "Frontend/2.TypeScript/01-基础类型与接口.md",
+    "Frontend/0.Web基础/05-JS核心语法补全.md",
+    "LLM/5.LLM工程化/01-训练调参与排错指南.md",
+    "LLM/5.LLM工程化",
+    "LLM/3.Transformer/01-Tokenizer与BPE.md",
     "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
     "Frontend/1.JavaScript进阶/01-闭包与作用域链.md",
     "Frontend/0.Web基础/01-HTML语义化与DOM树.md",
@@ -219,18 +208,12 @@
     "Frontend/5.Node.js与服务端/05-REST与GraphQL-API设计.md",
     "Frontend/5.Node.js与服务端/04-认证与安全(JWT-OAuth).md",
     "Frontend/5.Node.js与服务端/03-数据库操作(Prisma-Drizzle).md",
-    "Frontend/5.Node.js与服务端/02-Express与Koa框架.md",
-    "Frontend/5.Node.js与服务端/01-Node.js运行时与模块系统.md",
     "Frontend/5.Node.js与服务端",
-    "Frontend/4.React核心/06-React性能优化与测试.md",
-    "Frontend/4.React核心/05-React-Router与数据加载.md",
-    "Frontend/4.React核心/04-React状态管理.md",
     "Frontend/4.React核心",
     "未命名.canvas",
     "code",
     "media",
     "Frontend",
-    "LLM/4.大模型工程化实践",
-    "LLM/3.Transformer"
+    "LLM/4.大模型工程化实践"
   ]
 }

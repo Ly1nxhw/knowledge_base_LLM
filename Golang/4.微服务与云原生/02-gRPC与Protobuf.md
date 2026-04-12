@@ -310,6 +310,30 @@ server := grpc.NewServer(
 
 ---
 
+## 七、面试高频考点
+
+**Q1: gRPC 和 REST 有什么本质区别？**
+
+**A**: ① 协议：gRPC 基于 HTTP/2（多路复用、头压缩），REST 通常 HTTP/1.1 ② 编码：gRPC 用 Protobuf（二进制、体积小 3-10x），REST 用 JSON（文本、可读性好）③ 契约：gRPC 强制 proto 定义（代码生成），REST 可选 OpenAPI ④ 流式：gRPC 原生支持 4 种流模式，REST 需 WebSocket/SSE。
+
+**Q2: Protobuf 为什么比 JSON 快？**
+
+**A**: ① 二进制编码，无键名冗余（用字段编号代替）② 使用 varint 编码整数 ③ 编解码是编译期代码生成，无运行时反射 ④ 没有空格、引号等文本开销。代价是不可读，调试需要工具。
+
+**Q3: gRPC 的四种通信模式分别适用什么场景？**
+
+**A**: ① Unary：普通请求-响应（CRUD）② Server Streaming：服务端推送大量数据（日志流、订阅通知）③ Client Streaming：客户端批量上传（文件上传、批量写入）④ Bidi Streaming：实时双向通信（聊天、协作编辑）。
+
+**Q4: gRPC 的拦截器（Interceptor）和 HTTP 中间件有什么区别？**
+
+**A**: 概念相同（请求前后插入逻辑），实现不同：gRPC 拦截器分 Unary 和 Stream 两种，通过 `grpc.UnaryInterceptor` 注册。多个拦截器用 `grpc.ChainUnaryInterceptor` 链式组合。常用于认证、日志、指标、超时控制。
+
+**Q5: gRPC 服务如何做负载均衡？**
+
+**A**: ① 客户端负载均衡：gRPC 内置 `round_robin` 策略 + 服务发现（etcd/DNS）② 代理层：Envoy/Nginx（需支持 HTTP/2 + gRPC 协议）③ K8s 环境：headless Service + 客户端负载均衡，或 Istio sidecar。注意 HTTP/2 长连接会导致连接级负载不均，需用请求级负载均衡。
+
+---
+
 ## 导航
 
 ⬅️ 上一篇 [[01-微服务架构设计]] ｜ ➡️ 下一篇 [[03-消息队列]] ｜ 🏠 [[Golang README|Go 学习路线图]]

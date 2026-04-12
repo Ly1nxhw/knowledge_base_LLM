@@ -104,5 +104,41 @@ $$PE_{(pos, 2i)} = \sin(pos / 10000^{2i/d}), \quad PE_{(pos, 2i+1)} = \cos(pos /
 
 ---
 
+## 七、训练细节与消融实验
+
+### 训练配置
+
+| 配置 | 值 |
+|------|---|
+| 优化器 | Adam（$\beta_1=0.9, \beta_2=0.98, \epsilon=10^{-9}$） |
+| 学习率 | Warmup 4000 步后按 $d_{model}^{-0.5} \cdot \min(step^{-0.5}, step \cdot warmup^{-1.5})$ 衰减 |
+| Dropout | 0.1（残差、注意力权重、Embedding） |
+| Label Smoothing | $\epsilon_{ls} = 0.1$（牺牲 PPL 提升 BLEU/Acc） |
+
+### 消融实验关键结论
+
+- **头数**：$h=8$ 最优，$h=1$ 明显下降（单头无法捕获多种注意力模式）
+- **$d_k$ 过大**：点积值增大 → Softmax 梯度消失 → 需要 $1/\sqrt{d_k}$ 缩放
+- **FFN 维度**：$d_{ff} = 2048$ 足够，但 4096 更优
+- **位置编码**：正弦 vs 可学习差异极小，但正弦可外推到更长序列
+
+---
+
+## 八、面试高频考点
+
+**Q1: 为什么 Attention 要除以 $\sqrt{d_k}$？**
+
+**A**: $Q$ 和 $K$ 的点积均值为 0，方差为 $d_k$。$d_k$ 大时点积值大，Softmax 输出趋近 one-hot，梯度接近零。除以 $\sqrt{d_k}$ 将方差归一到 1，保持 Softmax 梯度健康。
+
+**Q2: Multi-Head Attention 的作用？**
+
+**A**: 让模型在不同子空间关注不同类型的关系（如语法、语义、位置）。每个 head 独立做 Attention，结果拼接后线性投影。$h=8, d_k=64$ 总计算量与单头 $d_k=512$ 相同但效果更好。
+
+**Q3: Transformer 为什么比 RNN 好？**
+
+**A**: ① 并行化：Self-Attention 无序列依赖，可充分利用 GPU ② 长距离依赖：任意两个 token 距离为 $O(1)$（RNN 为 $O(n)$）③ 可扩展：Scaling Laws 在 Transformer 上验证有效。
+
+---
+
 ## 导航
 ➡️ [[BERT]] | 🏠 [[../README|主页]]

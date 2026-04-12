@@ -348,6 +348,28 @@ db.Scopes(Active, AgeOver(18), Paginate(1, 20)).Find(&users)
 
 ---
 
+## 六、面试高频考点
+
+**Q1: GORM 和 database/sql 怎么选？**
+
+**A**: 简单 CRUD + 快速开发用 GORM（自动建表、关联查询方便）。高性能场景/复杂 SQL 用 database/sql + sqlx（更可控、无反射开销）。大项目推荐 Repository 模式封装，底层实现可切换。
+
+**Q2: GORM 的 N+1 查询问题怎么解决？**
+
+**A**: GORM 默认懒加载关联，遍历时每条记录触发一次查询。解决：用 `Preload("关联名")` 预加载，一次查询加载所有关联数据。嵌套关联用 `Preload("Orders.Items")`。
+
+**Q3: 数据库连接池怎么配置？**
+
+**A**: `db.DB()` 获取底层 `*sql.DB`，设置 `SetMaxOpenConns`（最大打开连接数）、`SetMaxIdleConns`（最大空闲连接数）、`SetConnMaxLifetime`（连接最大存活时间）。连接数通常设为 CPU 核数 × 2 + 磁盘数。
+
+**Q4: 事务中出错了怎么办？**
+
+**A**: 推荐用 `db.Transaction(func(tx *gorm.DB) error {...})` 自动处理——回调返回 error 自动回滚，返回 nil 自动提交。手动方式需要 `defer tx.Rollback()` + 成功后 `tx.Commit()`。
+
+**Q5: SQL 注入怎么防？GORM 安全吗？**
+
+**A**: GORM 的 Where/Find 等方法默认使用参数化查询（`?` 占位符），不会拼接 SQL，天然防注入。**危险操作**：`db.Where("name = " + input)` 字符串拼接、`db.Raw()` 中手写 SQL 不用 `?`。
+
 ---
 
 ## 导航

@@ -115,5 +115,43 @@ $$\mathcal{L}_{\text{MLM}} = -\sum_{i \in \text{masked}} \log P(x_i | \mathbf{x}
 
 ---
 
+## 八、训练细节与消融实验
+
+### 训练配置
+
+| 配置 | BERT-Base | BERT-Large |
+|------|-----------|------------|
+| 层数 / 头数 / 隐藏维度 | 12 / 12 / 768 | 24 / 16 / 1024 |
+| 参数量 | 110M | 340M |
+| 训练数据 | BooksCorpus + Wikipedia（3.3B tokens） |
+| Batch Size | 256 序列 × 512 tokens |
+| 训练步数 | 1M 步（~40 epochs） |
+| 优化器 | Adam（lr = 1e-4, warmup 10K 步, 线性衰减） |
+
+### 消融实验关键发现
+
+- **去掉 NSP**：MLM 单独训练效果接近完整 BERT（RoBERTa 后续证实 NSP 可去掉）
+- **MLM 比率**：15% mask 率是平衡训练效率和效果的最优点
+- **模型大小**：所有任务上，BERT-Large 一致优于 BERT-Base，验证 scaling 有效
+- **微调 vs 特征提取**：微调全部参数效果 > 只提取特征用分类器
+
+---
+
+## 九、面试高频考点
+
+**Q1: BERT 的 MLM 是怎么做的？为什么不是 100% mask？**
+
+**A**: 随机选择 15% token，其中 80% 替换为 `[MASK]`，10% 替换为随机 token，10% 保持不变。不 100% mask 是因为微调时没有 `[MASK]`，需要让模型也学会处理正常 token（减少预训练/微调不匹配）。
+
+**Q2: BERT 和 GPT 的核心区别？**
+
+**A**: BERT 是双向 Encoder（MLM），看到完整上下文，擅长理解任务（分类、NER、QA）。GPT 是单向 Decoder（自回归），只看左侧上下文，擅长生成任务。BERT 不能做文本生成，GPT 不能做高效的双向编码。
+
+**Q3: 为什么 RoBERTa 去掉了 NSP？**
+
+**A**: RoBERTa 实验发现 NSP 对下游任务帮助不大甚至有害，原因是 NSP 的负样本（不同文档的句子）太容易区分，模型可能通过 topic 而非逻辑关系来判断。去掉 NSP 后性能反而提升。
+
+---
+
 ## 导航
 ⬅️ [[Attention-Is-All-You-Need]] | ➡️ [[GPT-series]] | 🏠 [[../README|主页]]

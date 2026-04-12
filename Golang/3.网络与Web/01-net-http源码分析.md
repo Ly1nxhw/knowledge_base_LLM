@@ -321,6 +321,28 @@ Transport 连接池:
 
 ---
 
+## 八、面试高频考点
+
+**Q1: Go HTTP 服务的并发模型是什么？**
+
+**A**: 一连接一协程。`http.Server.Serve()` 在主 goroutine accept 连接，每个连接启动一个新 goroutine 处理。goroutine 初始栈仅 2-8 KB，可以轻松支撑百万级并发连接。
+
+**Q2: `http.Handler` 接口只有一个方法，为什么这样设计？**
+
+**A**: 单方法接口（`ServeHTTP(w, r)`）是 Go 的设计哲学——接口越小越灵活。配合 `http.HandlerFunc` 适配器，任何函数都能成为 Handler；配合中间件模式，可以灵活组合行为。
+
+**Q3: Go 1.22 的路由增强了什么？**
+
+**A**: 原生 ServeMux 支持 HTTP 方法匹配和路径参数：`mux.HandleFunc("GET /users/{id}", handler)`，`r.PathValue("id")` 取参数。简单场景不再需要 chi/gorilla 等第三方路由器。
+
+**Q4: 不关闭 `resp.Body` 会怎样？**
+
+**A**: 连接无法归还连接池，最终连接池耗尽，新请求会阻塞或报错。正确做法：`defer resp.Body.Close()`。即使不读 body 也要关闭（或用 `io.Copy(io.Discard, resp.Body)` 排空）。
+
+**Q5: 如何实现 HTTP 请求超时控制？**
+
+**A**: 多层超时：① Server 端：`http.Server{ReadTimeout, WriteTimeout}` ② Client 端：`http.Client{Timeout}` 或 `context.WithTimeout` ③ Handler 内：`r.Context()` 自带请求截止时间。推荐用 context 控制，可传播到下游调用。
+
 ---
 
 ## 导航

@@ -37,15 +37,13 @@ Phase 1 (W1-6)        Phase 2 (W7-12)       Phase 3 (W13-18)      Phase 4 (W19-2
 | # | 笔记 | 核心概念 |
 |---|------|---------|
 | 00 | [[00-数学基础(线代+概率+信息论)]] | 向量空间、矩阵分解、概率分布、贝叶斯、KL 散度、交叉熵 |
-| 01 | [[01-线性回归与梯度下降]] | 最小二乘法、正规方程、BGD/SGD/Mini-batch、学习率、收敛性 |
-| 02 | [[02-逻辑回归与分类]] | Sigmoid、交叉熵损失、最大似然、多分类（Softmax）、决策边界 |
-| 03 | [[03-SVM与核方法]] | 最大间隔、对偶问题、KKT 条件、核技巧、SMO 算法 |
-| 04 | [[04-决策树与集成学习]] | ID3/C4.5/CART、信息增益、Bagging/Boosting、Random Forest、XGBoost |
-| 05 | [[05-模型评估与选择]] | 偏差-方差、交叉验证、ROC/AUC、正则化（L1/L2）、特征工程 |
+| 01 | [[01-线性回归与梯度下降]] | 最小二乘法、MLE 推导、梯度下降变体、学习率、多项式回归 |
+| 02 | [[02-逻辑回归与分类]] | Sigmoid、BCE/Softmax、多分类、正则化、评估指标、不平衡处理 |
 
 **🛠️ 工程实践**：
-- NumPy 手写线性回归 / 逻辑回归
-- Scikit-learn 完成 3 个经典 ML Pipeline
+- NumPy 手写线性回归 / 逻辑回归 / 梯度下降
+- sklearn 交叉验证、网格搜索、决策边界可视化
+- 特征工程：多项式扩展
 - 搭建 Jupyter 实验环境
 
 ---
@@ -54,8 +52,8 @@ Phase 1 (W1-6)        Phase 2 (W7-12)       Phase 3 (W13-18)      Phase 4 (W19-2
 
 | # | 笔记 | 核心概念 |
 |---|------|---------|
-| 01 | [[01-前馈网络与反向传播]] | 万能近似、计算图、链式法则、反向传播推导、梯度消失/爆炸 |
-| 02 | [[02-激活函数与初始化]] | Sigmoid/ReLU/GELU/SiLU、Xavier/He/Kaiming、BatchNorm/LayerNorm |
+| 01 | [[01-前馈网络与反向传播]] | 万能近似、计算图、链式法则、autograd、梯度消失/爆炸、PyTorch 实现 |
+| 02 | [[02-激活函数与初始化]] | ReLU/GELU/SiLU/SwiGLU、Xavier/He、LayerNorm/RMSNorm、现代架构演进 |
 | 03 | [[03-CNN卷积神经网络]] | 卷积运算、池化、感受野、LeNet→AlexNet→VGG→ResNet、特征可视化 |
 | 04 | [[04-RNN与LSTM]] | 时间展开、BPTT、LSTM 门控、GRU、Seq2Seq、Teacher Forcing |
 | 05 | [[05-正则化与优化器]] | Dropout、Weight Decay、SGD+Momentum、Adam/AdamW、学习率调度 |
@@ -72,12 +70,12 @@ Phase 1 (W1-6)        Phase 2 (W7-12)       Phase 3 (W13-18)      Phase 4 (W19-2
 
 | # | 笔记 | 核心概念 |
 |---|------|---------|
-| 01 | [[01-注意力机制详解]] | Bahdanau/Luong Attention、Self-Attention、Multi-Head、QKV 矩阵 |
-| 02 | [[02-Transformer架构全解]] | Encoder-Decoder、残差连接、LayerNorm、FFN、Mask 机制 |
-| 03 | [[03-位置编码]] | 正弦位置编码、可学习编码、RoPE、ALiBi、相对位置编码 |
-| 04 | [[04-BERT与预训练]] | 双向编码器、MLM/NSP、微调范式、BERT 变体（RoBERTa/ALBERT） |
-| 05 | [[05-GPT系列与自回归生成]] | 因果注意力、GPT-1→4 演进、InstructGPT、涌现能力 |
-| 06 | [[06-Scaling-Laws]] | 幂律关系、Chinchilla 法则、计算最优、损失预测 |
+| 01 | [[01-Tokenizer与BPE]] | BPE/WordPiece、SentencePiece、tiktoken、词表设计、中文分词陷阱 |
+| 02 | [[02-Transformer架构全解]] | Self-Attention、Encoder-Decoder、残差连接、FFN、Mask 机制 |
+| 03 | [[03-Embedding与位置编码]] | 词嵌入、正弦/RoPE/ALiBi、可学习编码、长上下文外推 |
+| 04 | [[04-BERT与双向预训练]] | MLM、NSP、微调范式、RoBERTa、ALBERT |
+| 05 | [[05-GPT系列与自回归生成]] | 因果注意力、GPT-1→4 演进、InstructGPT、ICL、Scaling Laws |
+| 06 | [[06-多模态与视觉Transformer]] | ViT、CLIP、多模态融合 |
 
 **🛠️ 项目**：从零实现 GPT
 - 完整 Transformer Decoder
@@ -91,9 +89,9 @@ Phase 1 (W1-6)        Phase 2 (W7-12)       Phase 3 (W13-18)      Phase 4 (W19-2
 
 | # | 笔记 | 核心概念 |
 |---|------|---------|
-| 01 | [[01-Prompt-Engineering]] | 零样本/少样本、CoT、Self-Consistency、ReAct |
+| 01 | [[01-训练调参与排错指南]] | SFT/RLHF 超参数、学习率调度、过拟合/遗忘诊断、OOM 解决、PPO KL 爆炸 |
 | 02 | [[02-RAG检索增强生成]] | 向量数据库、Embedding、检索策略、Chunk、Rerank |
-| 03 | [[03-Fine-tuning(LoRA-QLoRA)]] | 全参微调、PEFT、LoRA 数学原理、QLoRA、数据集构造 |
+| 03 | [[03-Fine-tuning(LoRA-QLoRA)]] | LoRA 原理、超参数选择、QLoRA 4-bit 微调、多 LoRA 切换 |
 | 04 | [[04-Agent与工具调用]] | ReAct、Function Calling、LangChain/LlamaIndex、多 Agent |
 | 05 | [[05-对齐技术(RLHF-DPO)]] | 奖励模型、PPO、DPO、Constitutional AI |
 | 06 | [[06-推理优化与部署]] | KV Cache、Flash Attention、量化（GPTQ/AWQ）、vLLM、ONNX |
@@ -118,11 +116,8 @@ Phase 1 (W1-6)        Phase 2 (W7-12)       Phase 3 (W13-18)      Phase 4 (W19-2
 - #梯度下降 #优化 — [[01-线性回归与梯度下降]]
 
 ### 经典机器学习
-- #回归 #最小二乘 — [[01-线性回归与梯度下降]]
+- #回归 #梯度下降 — [[01-线性回归与梯度下降]]
 - #分类 #逻辑回归 #Softmax — [[02-逻辑回归与分类]]
-- #SVM #核方法 — [[03-SVM与核方法]]
-- #决策树 #集成学习 #XGBoost — [[04-决策树与集成学习]]
-- #评估 #正则化 — [[05-模型评估与选择]]
 
 ### 神经网络
 - #MLP #反向传播 — [[01-前馈网络与反向传播]]
@@ -132,15 +127,15 @@ Phase 1 (W1-6)        Phase 2 (W7-12)       Phase 3 (W13-18)      Phase 4 (W19-2
 - #Dropout #Adam #优化器 — [[05-正则化与优化器]]
 
 ### Transformer & LLM
-- #Attention #Self-Attention — [[01-注意力机制详解]]
-- #Transformer — [[02-Transformer架构全解]]
-- #位置编码 #RoPE — [[03-位置编码]]
-- #BERT #预训练 — [[04-BERT与预训练]]
-- #GPT #自回归 — [[05-GPT系列与自回归生成]]
-- #Scaling-Laws — [[06-Scaling-Laws]]
+- #Tokenizer #BPE — [[01-Tokenizer与BPE]]
+- #Attention #Self-Attention — [[02-Transformer架构全解]]
+- #Embedding #位置编码 #RoPE — [[03-Embedding与位置编码]]
+- #BERT #预训练 — [[04-BERT与双向预训练]]
+- #GPT #自回归 #Scaling-Laws — [[05-GPT系列与自回归生成]]
+- #多模态 #ViT — [[06-多模态与视觉Transformer]]
 
 ### 工程化
-- #Prompt — [[01-Prompt-Engineering]]
+- #训练 #调参 #SFT #RLHF — [[01-训练调参与排错指南]]
 - #RAG #检索增强 — [[02-RAG检索增强生成]]
 - #LoRA #微调 — [[03-Fine-tuning(LoRA-QLoRA)]]
 - #Agent #Function-Calling — [[04-Agent与工具调用]]
@@ -153,7 +148,7 @@ Phase 1 (W1-6)        Phase 2 (W7-12)       Phase 3 (W13-18)      Phase 4 (W19-2
 
 | # | 笔记 | 内容 |
 |---|------|------|
-| 01 | [[01-ML基础实战]] | 从零实现梯度下降/逻辑回归、sklearn 模型对比、交叉验证、决策边界可视化 |
+| 01 | [[01-ML基础实战]] | NumPy 手写梯度下降/线性回归/逻辑回归、sklearn 交叉验证、多项式特征、决策边界可视化 |
 | 02 | [[02-神经网络实战]] | NumPy 手写 MLP、PyTorch MNIST（MLP+CNN）、优化器对比实验 |
 | 03 | [[03-Transformer实战]] | 从零实现 Multi-Head Attention、Mini GPT 字符级语言模型、注意力/PE 可视化 |
 | 04 | [[04-LLM工程实战]] | Prompt 批量测试、CoT 对比、完整 RAG Pipeline、LoRA 微调、Function Calling Agent、量化对比、vLLM 部署 |

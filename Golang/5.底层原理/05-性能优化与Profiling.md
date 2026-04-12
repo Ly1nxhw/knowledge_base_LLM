@@ -264,7 +264,30 @@ w.Write(data)
 w.Flush()
 ```
 
-### 5.5 JSON 性能
+### 5.5 结构化日志（Go 1.21+ slog）
+
+```go
+// Go 1.21+ 标准库内置结构化日志
+import "log/slog"
+
+// 替代 log.Println（性能更好、结构化输出）
+slog.Info("request handled",
+    "method", r.Method,
+    "path", r.URL.Path,
+    "duration", time.Since(start),
+)
+// 输出: time=2024-01-01T00:00:00Z level=INFO msg="request handled" method=GET path=/api/users duration=1.23ms
+
+// JSON 格式（适合日志采集系统）
+logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+slog.SetDefault(logger)
+
+// 带上下文的 logger（请求链路追踪）
+ctx := context.WithValue(r.Context(), "request_id", "abc123")
+slog.InfoContext(ctx, "processing", "user_id", 42)
+```
+
+### 5.6 JSON 性能
 
 ```go
 // 标准库 encoding/json: 使用反射，较慢
@@ -312,6 +335,34 @@ func (u *User) MarshalJSON() ([]byte, error) {
 | 预分配 | `make([]T, 0, cap)` |
 | atomic | 替代 Mutex 做计数器 |
 | 方法论 | 先 profiling，再优化，用数据说话 |
+
+---
+
+## 八、面试高频考点
+
+**Q1: Go 有哪些性能分析工具？分别用于什么场景？**
+
+**A**: ① `pprof`：CPU 热点、内存分配、goroutine 数量、锁竞争 ② `trace`：goroutine 调度、GC 活动、系统调用时序图 ③ `benchmark`：函数级微基准测试，量化优化效果 ④ `benchstat`：多次 benchmark 结果的统计对比。
+
+**Q2: 如何在线上服务做性能分析？**
+
+**A**: 导入 `_ "net/http/pprof"` 并启动一个 HTTP 端口（如 6060），通过 `go tool pprof http://host:6060/debug/pprof/profile?seconds=30` 抓取 CPU profile。生产环境注意限制访问权限（内网/鉴权）。
+
+**Q3: 字符串拼接有哪些方式？性能排序？**
+
+**A**: 快→慢：`strings.Builder`（预分配 Grow）> `bytes.Buffer` > `[]byte` append > `fmt.Sprintf` > `+` 拼接。`+` 拼接每次创建新字符串，复杂度 O(n²)；Builder 内部维护 `[]byte` 仅最终调用 `String()` 时做一次转换。
+
+**Q4: 什么是 false sharing？Go 中怎么避免？**
+
+**A**: 多个 goroutine 修改不同变量但它们在同一个 CPU cache line（64 字节）上，导致 cache 频繁失效。避免方法：在结构体字段间填充 padding 到 64 字节对齐，如 `_ [56]byte`。
+
+**Q5: sync.Pool 适合什么场景？有什么注意事项？**
+
+**A**: 适合短生命周期、频繁创建的临时对象（如 buffer、临时 struct）。注意：① Pool 中的对象随时可能被 GC 回收 ② 取出后要重置状态 ③ 不适合做连接池（生命周期长）。
+
+**Q6: 如何写一个有效的 benchmark？常见陷阱？**
+
+**A**: 陷阱：① 编译器优化掉了未使用的结果（用 package 级 sink 变量接收）② 忘记 `b.ResetTimer()`（setup 时间被计入）③ 只跑一次不够稳定（用 `-count=5` + `benchstat`）④ 忘记 `-benchmem`（看不到内存分配）。
 
 ---
 

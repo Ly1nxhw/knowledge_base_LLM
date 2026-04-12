@@ -296,6 +296,28 @@ mux.HandleFunc("/api/v2/users", v2Handler)
 
 ---
 
+## 六、面试高频考点
+
+**Q1: RESTful API 设计的核心原则？**
+
+**A**: ① 资源用名词复数（`/users` 不是 `/getUser`）② HTTP 方法表达操作（GET/POST/PUT/DELETE）③ 状态码语义化（200/201/400/404/500）④ 无状态（不依赖服务端 session）⑤ 统一响应格式 ⑥ 版本控制（如 `/api/v1`）。
+
+**Q2: PUT 和 PATCH 的区别？**
+
+**A**: PUT 替换整个资源（幂等，缺少的字段会被置空），PATCH 部分更新（只修改传入的字段）。实际开发中 PATCH 更常用，因为客户端通常只知道要改哪几个字段。
+
+**Q3: 分页 API 怎么设计？**
+
+**A**: 常用两种：① Offset 分页 `?page=2&page_size=20`（简单但大偏移性能差）② Cursor 分页 `?cursor=xxx&limit=20`（性能稳定，适合无限滚动）。返回 meta 信息包含 total、当前页、总页数等。
+
+**Q4: 如何处理 API 错误响应？**
+
+**A**: 统一 JSON 格式 `{code, message, details}`。HTTP 状态码 + 业务 code 双重编码。4xx 是客户端错误（参数校验失败返回 400 + 具体字段错误），5xx 是服务端错误（不暴露内部细节，只返回 request_id 供排查）。
+
+**Q5: API 幂等性怎么保证？**
+
+**A**: GET/DELETE/PUT 天然幂等。POST 不幂等，需要额外处理：① 客户端传 Idempotency-Key 头 ② 服务端用 Redis 记录 key→结果，重复请求直接返回缓存结果。
+
 ---
 
 ## 导航

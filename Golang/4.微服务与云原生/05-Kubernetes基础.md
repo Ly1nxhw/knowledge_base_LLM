@@ -281,7 +281,45 @@ func main() {
 }
 ```
 
-### 4.2 配置管理
+### 4.2 client-go SDK 基础
+
+```go
+// go get k8s.io/client-go@latest
+
+import (
+    "context"
+    metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+    "k8s.io/client-go/kubernetes"
+    "k8s.io/client-go/tools/clientcmd"
+)
+
+func main() {
+    // 集群内运行用 rest.InClusterConfig()
+    // 本地开发用 kubeconfig
+    config, _ := clientcmd.BuildConfigFromFlags("", clientcmd.RecommendedHomeFile)
+    clientset, _ := kubernetes.NewForConfig(config)
+
+    // 列出 Pod
+    pods, _ := clientset.CoreV1().Pods("default").List(
+        context.Background(), metav1.ListOptions{},
+    )
+    for _, pod := range pods.Items {
+        fmt.Printf("Pod: %s Status: %s\n", pod.Name, pod.Status.Phase)
+    }
+
+    // Watch 事件（实时监听变化）
+    watcher, _ := clientset.CoreV1().Pods("default").Watch(
+        context.Background(), metav1.ListOptions{},
+    )
+    for event := range watcher.ResultChan() {
+        pod := event.Object.(*corev1.Pod)
+        fmt.Printf("[%s] Pod: %s\n", event.Type, pod.Name)
+        // event.Type: ADDED / MODIFIED / DELETED
+    }
+}
+```
+
+### 4.3 配置管理
 
 ```go
 type Config struct {
@@ -309,6 +347,30 @@ type Config struct {
 | ConfigMap/Secret | 外部化配置管理 |
 | Ingress | 外部流量路由 |
 | 优雅关闭 | SIGTERM + preStop + Shutdown |
+
+---
+
+## 六、面试高频考点
+
+**Q1: K8s 中 Pod、Deployment、Service 的关系？**
+
+**A**: Pod 是最小调度单元（一个或多个容器）。Deployment 管理 Pod 的副本数和更新策略（如 RollingUpdate）。Service 为一组 Pod 提供稳定的访问入口（ClusterIP/NodePort/LoadBalancer），通过 label selector 关联 Pod。
+
+**Q2: Pod 的生命周期和常见状态？**
+
+**A**: Pending（等待调度）→ Running（容器运行中）→ Succeeded/Failed（终止）。常见异常状态：CrashLoopBackOff（反复崩溃重启）、ImagePullBackOff（拉取镜像失败）、OOMKilled（内存超限被杀）。
+
+**Q3: livenessProbe 和 readinessProbe 的区别？**
+
+**A**: liveness 检测容器是否存活——失败则重启容器（解决死锁/僵尸进程）。readiness 检测容器是否就绪——失败则从 Service 的 Endpoints 中移除（不接收流量）。Go 应用通常 `/healthz` 做 liveness，`/readyz` 做 readiness。
+
+**Q4: 滚动更新是怎么工作的？如何回滚？**
+
+**A**: Deployment 创建新 ReplicaSet，逐步增加新 Pod、减少旧 Pod。`maxSurge=1` 最多多 1 个新 Pod，`maxUnavailable=0` 不允许减少可用数。回滚：`kubectl rollout undo deployment/name`，会切换到上一个 ReplicaSet。
+
+**Q5: ConfigMap 和 Secret 有什么区别？Secret 安全吗？**
+
+**A**: ConfigMap 存明文配置，Secret 存敏感数据（base64 编码，**非加密**）。Secret 默认只是 base64，不安全。要真正安全需要：① 开启 etcd 加密 ② 用 External Secrets Operator 对接 Vault/AWS Secrets Manager ③ RBAC 限制访问。
 
 ---
 
