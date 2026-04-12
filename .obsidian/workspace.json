@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
+                "file": "Frontend/0.Web基础/05-JS核心语法补全.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "04-JS基础语法与异步请求"
+              "title": "05-JS核心语法补全"
             }
           }
         ]
@@ -104,13 +104,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
+                "file": "Frontend/0.Web基础/05-JS核心语法补全.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "04-JS基础语法与异步请求 的大纲"
+              "title": "05-JS核心语法补全 的大纲"
             }
           },
           {
@@ -119,7 +119,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
+                "file": "Frontend/0.Web基础/05-JS核心语法补全.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -129,7 +129,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "04-JS基础语法与异步请求 的反向链接列表"
+              "title": "05-JS核心语法补全 的反向链接列表"
             }
           },
           {
@@ -138,12 +138,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
+                "file": "Frontend/0.Web基础/05-JS核心语法补全.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "04-JS基础语法与异步请求 的出链列表"
+              "title": "05-JS核心语法补全 的出链列表"
             }
           },
           {
@@ -195,42 +195,42 @@
   },
   "active": "229c3cbd4c2a093a",
   "lastOpenFiles": [
-    "Frontend/2.TypeScript/03-类型体操与实战技巧.md",
-    "Frontend/2.TypeScript/02-泛型与高级类型.md",
-    "Frontend/1.JavaScript进阶/06-JS设计模式精选.md",
-    "Frontend/1.JavaScript进阶/05-Proxy与Reflect元编程.md",
-    "Frontend/1.JavaScript进阶/04-Promise深入与异步模式.md",
-    "Frontend/0.Web基础/08-错误处理与调试技巧.md",
-    "Frontend/0.Web基础/07-Web Storage与浏览器API.md",
+    "Frontend/0.Web基础/04-JS基础语法与异步请求.md",
+    "Frontend/1.JavaScript进阶/01-闭包与作用域链.md",
     "Frontend/0.Web基础/01-HTML语义化与DOM树.md",
-    "code/concurrency_patterns.md",
-    "media/downloads.png.md",
+    "Frontend/0.Web基础/07-Web Storage与浏览器API.md",
+    "Frontend/8.AI工程化/04-前端调用LLM-API模式.md",
+    "Frontend/8.AI工程化/03-AI-Chat-UI实战.md",
+    "Frontend/8.AI工程化/02-前端流式请求(SSE).md",
+    "Frontend/8.AI工程化/01-Vite原理与构建优化.md",
+    "Frontend/8.AI工程化",
+    "Frontend/7.跨端开发/04-React-Native与移动端概览.md",
+    "Frontend/7.跨端开发/03-Tauri入门(Rust替代方案).md",
+    "Frontend/7.跨端开发/02-Electron实战与打包.md",
+    "Frontend/7.跨端开发/01-Electron基础架构.md",
+    "Frontend/7.跨端开发",
+    "Frontend/6.Next.js全栈/05-部署与性能优化.md",
+    "Frontend/6.Next.js全栈/04-中间件与认证.md",
+    "Frontend/6.Next.js全栈/03-数据获取与Server-Actions.md",
+    "Frontend/6.Next.js全栈/02-渲染策略(SSR-SSG-ISR).md",
+    "Frontend/6.Next.js全栈/01-Next.js核心概念与路由.md",
+    "Frontend/6.Next.js全栈",
+    "Frontend/5.Node.js与服务端/06-Node.js性能与部署.md",
+    "Frontend/5.Node.js与服务端/05-REST与GraphQL-API设计.md",
+    "Frontend/5.Node.js与服务端/04-认证与安全(JWT-OAuth).md",
+    "Frontend/5.Node.js与服务端/03-数据库操作(Prisma-Drizzle).md",
+    "Frontend/5.Node.js与服务端/02-Express与Koa框架.md",
+    "Frontend/5.Node.js与服务端/01-Node.js运行时与模块系统.md",
+    "Frontend/5.Node.js与服务端",
+    "Frontend/4.React核心/06-React性能优化与测试.md",
+    "Frontend/4.React核心/05-React-Router与数据加载.md",
+    "Frontend/4.React核心/04-React状态管理.md",
+    "Frontend/4.React核心",
     "未命名.canvas",
-    "llm_task.md",
-    "llm_implementation_plan.md",
-    "implementation_plan.md",
-    "Golang README.md",
-    "Golang/1.语言基础/01-类型系统与变量.md",
-    "LLM/2.神经网络/01-前馈网络与反向传播.md",
-    "Frontend/README.md",
-    "Frontend/3.Vue3核心/01-响应式原理(Proxy).md",
-    "Frontend/3.Vue3核心/04-Vue-Router路由体系.md",
-    "Golang/2.并发编程/README.md",
-    "Golang/README.md",
     "code",
-    "Frontend/projects/tailwind-landing-page/node_modules/arg/LICENSE.md",
-    "Frontend/projects/tailwind-landing-page/node_modules/postcss-selector-parser/API.md",
-    "Frontend/projects/tailwind-landing-page/node_modules/@alloc/quick-lru/readme.md",
-    "Golang/5.底层原理/02-接口底层实现.md",
-    "LLM/README.md",
     "media",
     "Frontend",
     "LLM/4.大模型工程化实践",
-    "LLM/3.Transformer",
-    "LLM/2.神经网络",
-    "LLM/1.机器学习",
-    "LLM",
-    "Js&Ts&&VUE",
-    "Golang"
+    "LLM/3.Transformer"
   ]
 }
