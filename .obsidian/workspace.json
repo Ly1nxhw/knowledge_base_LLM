@@ -4,17 +4,31 @@
     "type": "split",
     "children": [
       {
-        "id": "40e6eab6421c8a62",
+        "id": "3d92d2e6ddd5c355",
         "type": "tabs",
         "children": [
           {
-            "id": "229c3cbd4c2a093a",
+            "id": "623be76e00b74c2f",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
+              "type": "markdown",
+              "state": {
+                "file": "Frontend/0.Web基础/01-HTML语义化与DOM树.md",
+                "mode": "preview",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "01-HTML语义化与DOM树"
             }
           }
         ]
@@ -90,12 +104,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "Frontend/0.Web基础/01-HTML语义化与DOM树.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "大纲"
+              "title": "01-HTML语义化与DOM树 的大纲"
             }
           },
           {
@@ -104,6 +119,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Frontend/0.Web基础/01-HTML语义化与DOM树.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -113,7 +129,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "反向链接"
+              "title": "01-HTML语义化与DOM树 的反向链接列表"
             }
           },
           {
@@ -122,11 +138,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "Frontend/0.Web基础/01-HTML语义化与DOM树.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "出链"
+              "title": "01-HTML语义化与DOM树 的出链列表"
             }
           },
           {
@@ -176,8 +193,10 @@
       "workspaces:管理工作区布局": false
     }
   },
-  "active": "229c3cbd4c2a093a",
+  "active": "623be76e00b74c2f",
   "lastOpenFiles": [
+    "Golang/README.md",
+    "README.md",
     "LLM/papers/Attention-Is-All-You-Need.md",
     "Frontend/2.TypeScript/01-基础类型与接口.md",
     "Frontend/0.Web基础/05-JS核心语法补全.md",
@@ -206,8 +225,6 @@
     "Frontend/6.Next.js全栈",
     "Frontend/5.Node.js与服务端/06-Node.js性能与部署.md",
     "Frontend/5.Node.js与服务端/05-REST与GraphQL-API设计.md",
-    "Frontend/5.Node.js与服务端/04-认证与安全(JWT-OAuth).md",
-    "Frontend/5.Node.js与服务端/03-数据库操作(Prisma-Drizzle).md",
     "Frontend/5.Node.js与服务端",
     "Frontend/4.React核心",
     "未命名.canvas",
